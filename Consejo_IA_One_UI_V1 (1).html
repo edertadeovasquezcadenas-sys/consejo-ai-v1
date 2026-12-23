@@ -1,0 +1,2745 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://api.kilo.ai https://api.llm7.io https://oai.endpoints.kepler.ai.cloud.ovh.net https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; base-uri 'none'">
+<title>Consejo IA · One UI 1.0</title>
+<style>
+:root{--bg:#f4f2fb;--side:#ffffffb3;--card:#ffffffd9;--line:#5a3fa01f;--ink:#1d1830;--mut:#6c6685;--acc:#6d3fe0;--glow:#7c4dff1c;--g:linear-gradient(135deg,#5b35d5,#9a55e8);--sh:0 10px 35px #32196414;color-scheme:light}
+:root[data-t=dark]{--bg:#0e0b18;--side:#1b1630c7;--card:#221c3ae0;--line:#ffffff17;--ink:#f4f1ff;--mut:#aba4c6;--acc:#b39bff;--glow:#a78bfa26;--sh:0 10px 35px #0006;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,system-ui,sans-serif;background:radial-gradient(ellipse at 15% 0,#9a6bff38,transparent 45%),radial-gradient(ellipse at 90% 100%,#d58cff24,transparent 45%),var(--bg)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;background:none;border-radius:14px;padding:9px 13px;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
+button:hover{background:var(--glow)}button:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.main-btn,.main-btn:hover{background:var(--g);color:#fff;font-weight:600;box-shadow:0 8px 20px #6d3fe040}
+small{color:var(--mut)}svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.logo{width:36px;height:36px;padding:6px;border-radius:30%;background:var(--g);color:#fff;box-shadow:0 8px 24px #6d3fe04d}.logo.big{width:68px;height:68px;padding:11px;stroke-width:1.5}
+#auth{height:100dvh;overflow:auto;display:grid;padding:20px}
+#auth form{margin:auto;width:min(400px,100%);display:grid;gap:12px;padding:32px;background:var(--card);border:1px solid var(--line);border-radius:32px;box-shadow:var(--sh);backdrop-filter:blur(30px);text-align:center;animation:in .5s}
+#auth .logo{margin:auto}h1{margin:0;letter-spacing:-.04em}#err{min-height:1.4em}
+.google-separator{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;margin:2px 0}
+.google-separator:before,.google-separator:after{content:"";height:1px;background:var(--line);flex:1}
+.google-login{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-weight:600;box-shadow:0 4px 14px #24104a0b}
+.google-login:hover{background:var(--glow)}
+.profile-card{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--card);margin:8px 0}.profile-card b{display:block}.profile-card small{display:block;line-height:1.35}.profile-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--glow);font-size:21px;flex:none}.profile-card.selected{border-color:var(--acc);box-shadow:0 0 0 2px var(--glow)}
+.google-g{font:bold 23px/1 Arial,sans-serif;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.google-note{display:block;line-height:1.4;font-size:10px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--glow);border-radius:16px}.seg button{flex:1;padding:7px}.seg .on{background:var(--card);box-shadow:var(--sh)}
+#app{display:flex;gap:12px;padding:12px;height:100dvh}
+nav,main{background:var(--side);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);backdrop-filter:blur(30px)}
+nav{width:276px;flex:none;display:flex;flex-direction:column;gap:3px;padding:14px;overflow:auto}
+nav>button{display:flex;flex:none;align-items:center;gap:10px;text-align:left;padding:7px 12px}#new{justify-content:center;padding:12px}
+#list{flex:1;min-height:100px;overflow:auto;margin:6px 0}#list p{margin:12px 10px 4px;color:var(--mut);font-size:12px;font-weight:600}
+.row{display:flex;border-radius:14px}.row.on{background:var(--glow)}.row button{padding:7px 9px}
+.row button:first-child{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.brand{flex:1;display:flex;align-items:center;gap:10px}
+.secure-pill{font-size:12px;padding:4px 11px;border-radius:99px;background:var(--glow);color:var(--acc);font-weight:600}
+#chat{flex:1;overflow:auto;padding:20px}.col{max-width:780px;margin:auto}
+.hi{text-align:center;padding:5vh 0}.hi h2{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.045em;margin:18px 0 8px}
+.welcome-sub{color:var(--mut);margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;text-align:left}
+.suggestion-card,.cards button{display:flex;gap:13px;align-items:center;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;text-align:left}
+.cards button:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.suggestion-icon{padding:10px;display:grid;border-radius:14px;background:var(--glow);color:var(--acc)}.suggestion-copy{display:grid;line-height:1.4}
+.me{width:fit-content;max-width:86%;margin:22px 0 10px auto;padding:11px 17px;background:var(--g);color:#fff;border-radius:22px 22px 6px 22px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai{margin:16px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere;animation:in .35s}.ai code{background:var(--glow);border-radius:6px;padding:2px 5px}
+.code{background:#181328;color:#eee9ff;border-radius:16px;padding:15px;white-space:pre;overflow:auto;font:13px/1.6 monospace}
+.tools{font-size:12px;color:var(--mut);margin:2px 6px 8px 0}details{color:var(--mut)}
+.me img,#prev{display:block;max-width:200px;max-height:200px;border-radius:14px}#prev{max-height:80px}
+footer{padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
+.box{max-width:780px;margin:auto;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);backdrop-filter:blur(30px)}
+.box:focus-within{border-color:var(--acc)}.box textarea{border:0;outline:0;resize:none;background:none;max-height:170px}
+.bar{display:flex;align-items:center;gap:4px}.bar>button{width:38px;height:38px;flex:none;padding:0;display:grid;place-items:center;border-radius:50%}
+.bar select{min-width:0;flex:0 1 160px;border:0;background:var(--glow);border-radius:99px;padding:6px 8px;font-size:12px}#model{margin-left:auto}
+#mic.on{background:#d6456b;color:#fff}
+#status{display:block;width:fit-content;max-width:100%;margin:6px auto 0;padding:0 12px;border-radius:99px;font-size:12px;color:var(--mut);text-align:center}
+#status.busy{animation:pulse 1.1s infinite alternate;color:var(--acc)}#status.bad{background:#e0456b1f;color:#d6335c}
+dialog{width:min(440px,92vw);max-height:85dvh;padding:22px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);backdrop-filter:blur(40px)}
+dialog[open]{animation:in .3s}dialog::backdrop{background:#0b071880}dialog form{display:grid;gap:11px}
+.urow{display:flex;align-items:center;gap:6px}.urow span{flex:1;overflow-wrap:anywhere}
+#orb{position:relative;width:200px;height:200px;margin:8px auto;animation:spin 16s linear infinite}
+#orb i{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5px;border-radius:50%;background:var(--acc);opacity:.3}#orb i.ok{background:#25c995;opacity:1}#orb i.bad{background:#e0526e;opacity:1}
+#orb b{position:absolute;inset:60px;border-radius:50%;background:var(--g);box-shadow:0 0 60px #9a55e8aa}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes in{from{opacity:0;transform:translateY(8px) scale(.98)}}@keyframes pulse{to{opacity:.35}}
+@media(min-width:761px){#app.mini nav{display:none}}
+@media(max-width:760px){#app{padding:0}main{border:0;border-radius:0}nav{position:fixed;z-index:5;inset:8px auto 8px 8px;width:min(300px,85vw);display:none;background:var(--card)}nav.open{display:flex;animation:in .3s}#chat{padding:14px}#export{display:none}.bar{gap:1px}.bar>button{width:34px;height:34px}.bar select{flex-basis:80px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Selector visual de modelos */
+#chooseModel{flex:none;border:1px solid var(--line);background:var(--glow);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--acc)}
+#model{max-width:145px}
+.model-dialog{display:grid;gap:12px}
+.model-head{display:flex;align-items:flex-start;gap:12px}
+.model-head>div{flex:1}
+.model-head h3{margin:0 0 4px;font-size:21px;letter-spacing:-.03em}
+.model-head small,.model-note{display:block;color:var(--mut);line-height:1.45}
+.model-head button{font-size:18px}
+.model-auto,.model-card{display:flex;align-items:center;gap:12px;width:100%;padding:12px;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.model-auto{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.model-auto>span:nth-child(2),.model-card>span:nth-child(2){display:grid;min-width:0;flex:1;line-height:1.35}
+.model-auto small,.model-card small{color:var(--mut);overflow-wrap:anywhere}
+.model-state{font-size:10px;color:var(--acc);font-weight:700}
+.model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:46vh;overflow:auto;padding:2px}
+.model-card{display:grid;grid-template-columns:40px minmax(0,1fr);gap:9px;align-content:start;min-height:94px}
+.model-card.selected{border-color:var(--acc);background:var(--glow)}
+.model-avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;color:white;font-size:19px;font-weight:800;flex:none;overflow:hidden}
+.model-avatar img{width:100%;height:100%;object-fit:cover}
+.model-card b{font-size:12px;overflow-wrap:anywhere}
+.model-card small{font-size:10px}
+.model-card .model-status{grid-column:1/-1;font-size:10px;color:#1eae7a}
+.model-empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:20px}
+@media(max-width:760px){#chooseModel{padding:5px 8px;font-size:11px}#model{max-width:105px}.model-grid{grid-template-columns:1fr 1fr}.model-card{min-height:88px}}
+
+
+/* Acabado premium y centro privado de administración */
+:root{--sh:0 18px 55px #24104a18}
+body{background-image:radial-gradient(ellipse at 12% -8%,#9b75ff42,transparent 42%),radial-gradient(ellipse at 94% 104%,#d08aff2b,transparent 38%),linear-gradient(145deg,var(--bg),var(--bg))}
+nav,main{border-radius:30px;backdrop-filter:blur(34px) saturate(150%)}
+nav{padding:16px}
+main{border-radius:30px}
+header{min-height:64px}
+.brand strong{font-size:16px;letter-spacing:-.025em}
+#chat{scroll-behavior:smooth;padding:clamp(14px,3vw,30px)}
+.me{box-shadow:0 8px 24px #5b35d522}
+.ai{line-height:1.75}
+footer{padding:0 clamp(10px,2vw,24px) 14px}
+footer .box{max-width:900px;margin:auto;width:100%;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:25px;box-shadow:0 12px 40px #25134a18;backdrop-filter:blur(25px)}
+footer textarea{border:0;background:transparent;resize:none;min-height:54px;padding:10px 12px;outline:none}
+footer .bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+footer .bar button,footer .bar select{border-radius:13px}
+#send{margin-left:auto;padding-inline:18px}
+#status{display:block;max-width:900px;margin:5px auto 0;font-size:11px}
+#admin{background:linear-gradient(120deg,#6d3fe018,#9a55e81c);color:var(--acc);font-weight:700;border:1px solid #8b5cf633}
+.admin-studio{width:min(720px,92vw);display:flex;flex-direction:column;gap:14px}
+.studio-head{display:flex;align-items:center;border:0;padding:0}
+.studio-brand{display:flex;align-items:center;gap:11px;flex:1}
+.studio-brand>div{display:grid;line-height:1.3}
+.studio-brand small{font-size:11px}
+.studio-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:15px;background:var(--g);color:white;font-size:23px;box-shadow:0 8px 20px #6d3fe044}
+.studio-note{padding:12px 14px;border-radius:16px;background:var(--glow);font-size:12px;color:var(--mut)}
+.studio-messages{height:min(48vh,430px);min-height:230px;overflow:auto;padding:5px 3px;display:flex;flex-direction:column;gap:12px}
+.studio-welcome{text-align:center;margin:auto;max-width:390px;padding:20px}
+.studio-welcome>span{display:grid;place-items:center;margin:0 auto 12px;width:48px;height:48px;border-radius:17px;background:var(--g);color:white;font-size:25px}
+.studio-welcome p{font-size:13px;color:var(--mut)}
+.studio-msg{max-width:90%;padding:12px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6}
+.studio-msg.user{align-self:flex-end;background:var(--g);color:white;border-bottom-right-radius:5px}
+.studio-msg.assistant{align-self:flex-start;background:var(--glow);border:1px solid var(--line);border-bottom-left-radius:5px}
+.studio-composer{display:flex;align-items:flex-end;gap:8px;padding:8px;border:1px solid var(--line);background:var(--card);border-radius:20px}
+.studio-composer textarea{border:0;background:transparent;resize:vertical;min-height:48px;max-height:130px;outline:none}
+.studio-composer button{flex:none}
+.studio-disclaimer{font-size:10px;line-height:1.5;color:var(--mut)}
+@media(max-width:700px){
+  #app{padding:6px;gap:6px}nav,main{border-radius:23px}
+  footer .bar{gap:5px}#model{max-width:110px}#mode{max-width:115px}
+  #send{padding-inline:13px}
+  .admin-studio{width:100%}
+}
+
+
+/* Consejo IA · Premium UI refresh */
+:root{--acc:#8054f6;--g:linear-gradient(135deg,#7045ed 0%,#a855f7 52%,#d06cff 100%);--line:color-mix(in srgb,var(--ink) 9%,transparent);--glow:color-mix(in srgb,var(--acc) 12%,transparent);--sh:0 22px 70px #21104420}
+:root[data-t=dark]{--bg:#090812;--side:#151222eF;--card:#1d1930f2;--ink:#f8f5ff;--mut:#aaa3c4;--line:#ffffff14;--glow:#a78bfa20;--sh:0 24px 80px #0008}
+body{background:radial-gradient(ellipse at 8% 0%,#8b5cf633,transparent 36%),radial-gradient(ellipse at 100% 100%,#d946ef1c,transparent 34%),var(--bg)}
+#app{gap:16px;padding:16px}
+nav,main{border:1px solid var(--line);box-shadow:var(--sh);backdrop-filter:blur(28px) saturate(155%)}
+nav{width:292px;padding:17px;background:color-mix(in srgb,var(--side) 92%,transparent)}
+nav:before{content:"";height:3px;border-radius:8px;background:var(--g);margin:0 8px 12px}
+nav>button{min-height:42px;border-radius:14px;font-weight:550;color:var(--mut)}
+nav>button:hover{color:var(--ink);background:var(--glow);transform:translateX(2px)}
+#new{min-height:48px;justify-content:center;color:white!important;border-radius:16px;margin-bottom:7px;box-shadow:0 9px 25px #7948e744}
+#list{padding:5px 0;scrollbar-width:thin}
+#list p{padding:7px 9px;text-transform:uppercase;letter-spacing:.11em;font-size:10px}
+.row{margin:3px 0;padding:2px;border:1px solid transparent}
+.row.on{background:var(--glow);border-color:color-mix(in srgb,var(--acc) 22%,transparent)}
+.row button{border-radius:11px}
+main{background:color-mix(in srgb,var(--side) 94%,transparent)}
+header{padding:12px 20px;min-height:70px;background:color-mix(in srgb,var(--card) 65%,transparent)}
+.brand strong{font-size:17px;font-weight:750;letter-spacing:-.04em}
+.logo{border-radius:14px;background:var(--g)}
+.secure-pill{border:1px solid color-mix(in srgb,var(--acc) 25%,transparent);background:var(--glow)}
+#chat{padding:clamp(18px,4vw,42px);scrollbar-width:thin}
+.col{max-width:850px}
+.hi{padding:6vh 0}
+.hi h2{font-size:clamp(34px,5.4vw,54px);font-weight:780;letter-spacing:-.06em}
+.welcome-sub{font-size:15px}
+.cards{gap:14px}
+.suggestion-card,.cards button{min-height:90px;border-radius:21px;background:var(--card);border-color:var(--line);transition:transform .2s,border-color .2s,box-shadow .2s}
+.cards button:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 14px 32px #28144a16}
+.suggestion-icon{padding:12px;border-radius:16px}
+.me{padding:13px 18px;border-radius:23px 23px 7px 23px;box-shadow:0 10px 25px #7045ed20}
+.ai{padding:2px 3px;line-height:1.85;font-size:15px}
+.ai h3{margin:22px 0 8px;letter-spacing:-.025em}
+.code{border:1px solid #ffffff14;box-shadow:inset 0 1px #ffffff0a}
+footer{padding:0 20px 18px}
+footer .box{max-width:930px;border-radius:26px;padding:12px;background:var(--card);border-color:color-mix(in srgb,var(--acc) 20%,var(--line));box-shadow:0 18px 50px #2110441b}
+footer .box:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px var(--glow),0 18px 50px #2110441b}
+footer textarea{font-size:15px;min-height:58px}
+.bar{gap:7px}
+.bar>button{border-radius:13px;width:auto;min-width:39px;padding:0 11px}
+.bar select{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:600}
+#chooseModel{border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line));padding:8px 12px}
+#send{border-radius:13px;padding:9px 17px;min-height:40px}
+#status{margin:8px auto 0;font-size:11px}
+dialog{border-radius:26px;border-color:var(--line);box-shadow:0 30px 100px #0005}
+.model-card,.model-auto,.profile-card{border-radius:18px}
+#app .secure-pill{white-space:nowrap}
+@media(max-width:760px){
+ #app{padding:0;gap:0}nav{border-radius:0 24px 24px 0;inset:7px auto 7px 7px;width:min(310px,88vw)}
+ main{border-radius:0}header{min-height:60px;padding:9px 12px}
+ #chat{padding:14px 13px}footer{padding:0 9px calc(9px + env(safe-area-inset-bottom))}
+ footer .box{border-radius:22px;padding:9px}
+ .bar{gap:4px}.bar>button{min-width:34px;padding:0 8px}
+ #model{max-width:90px}#mode{max-width:110px}
+ .hi{padding:4vh 0}.cards{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}}
+
+
+/* Work modes */
+#workMode{max-width:190px;min-width:125px;flex:0 1 190px;border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line));border-radius:13px;padding:8px 10px;background:var(--glow);font-size:12px;font-weight:650}
+@media(max-width:760px){#workMode{order:5;flex:1 1 100%;max-width:none;margin-top:3px}#mode{max-width:105px}}
+
+
+/* Selector premium de modos: menú propio, no desplegable nativo del navegador */
+#workMode{display:none!important}
+.work-picker{position:relative;flex:0 1 190px;min-width:155px;z-index:8}
+.work-trigger{width:100%;min-height:43px;display:flex;align-items:center;gap:9px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-radius:15px;background:linear-gradient(145deg,var(--card),var(--glow));text-align:left;box-shadow:0 5px 16px #25134a0a}
+.work-trigger:hover{border-color:var(--acc);background:var(--glow)}
+.work-trigger-icon{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:10px;background:var(--g);color:white;font-size:15px}
+.work-trigger-copy{display:grid;min-width:0;flex:1;line-height:1.15}
+.work-trigger-copy small{font-size:8px;letter-spacing:.12em;font-weight:800;color:var(--mut)}
+.work-trigger-copy b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work-chevron{font-size:17px;color:var(--mut);transition:transform .2s}
+.work-picker.open .work-chevron{transform:rotate(180deg)}
+.work-menu{position:absolute;right:0;bottom:calc(100% + 12px);width:min(390px,calc(100vw - 24px));padding:12px;border:1px solid var(--line);border-radius:23px;background:var(--card);box-shadow:0 24px 75px #08051155;backdrop-filter:blur(28px) saturate(160%);animation:in .18s ease;z-index:30}
+.work-menu[hidden]{display:none!important}
+.work-menu-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 5px 12px;border-bottom:1px solid var(--line);margin-bottom:9px}
+.work-menu-head>div{display:grid;line-height:1.35}
+.work-menu-head b{font-size:14px;letter-spacing:-.02em}
+.work-menu-head small{font-size:10px;color:var(--mut)}
+.work-menu-head>span{font-size:8px;font-weight:850;letter-spacing:.1em;color:var(--acc)}
+.work-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:min(390px,55vh);overflow:auto;padding:2px;scrollbar-width:thin}
+.work-option{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:14px;background:transparent;text-align:left;transition:background .16s,border-color .16s,transform .16s}
+.work-option:hover{background:var(--glow);border-color:color-mix(in srgb,var(--acc) 35%,var(--line));transform:translateY(-1px)}
+.work-option.active{background:var(--glow);border-color:var(--acc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 20%,transparent)}
+.work-option .wo-icon{width:31px;height:31px;display:grid;place-items:center;flex:none;border-radius:10px;background:var(--glow);font-size:15px}
+.work-option .wo-copy{display:grid;min-width:0;line-height:1.25;flex:1}
+.work-option .wo-copy b{font-size:10px}
+.work-option .wo-copy small{font-size:9px;color:var(--mut);margin-top:3px;line-height:1.25}
+.work-option .wo-check{font-size:12px;color:var(--acc);font-weight:900}
+.work-menu-foot{padding:9px 5px 1px;color:var(--mut);font-size:9px;line-height:1.4}
+@media(max-width:760px){
+ .work-picker{order:5;flex:1 1 100%;min-width:0;margin-top:3px}
+ .work-trigger{min-height:40px}
+ .work-menu{right:0;bottom:calc(100% + 9px);width:min(410px,calc(100vw - 18px))}
+ .work-options{max-height:48vh;gap:6px}
+ .work-option{padding:9px 7px}
+}
+
+
+/* Consejo IA · catálogo de motores + rapidez */
+#modelsDlg{width:min(720px,94vw);max-height:88dvh;padding:clamp(16px,3vw,26px);overflow:auto}
+#modelsDlg .model-dialog{gap:13px}
+#modelsDlg .model-head{align-items:center}
+#modelsDlg .model-head h3{font-size:clamp(21px,4vw,27px)}
+#modelsDlg .model-note{line-height:1.55;padding-top:5px}
+#modelCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#modelCards .profile-card{min-height:82px;padding:13px}
+#modelCards .profile-card small{font-size:11px;line-height:1.4}
+.engine-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.engine-head>div{display:grid;line-height:1.3}
+.engine-head b{font-size:14px;letter-spacing:-.02em}
+.engine-head small{font-size:10px;color:var(--mut)}
+#engineCount{font-size:10px;color:var(--acc);font-weight:750;white-space:nowrap}
+.model-search{border-radius:14px;background:var(--glow);border-color:var(--line);font-size:13px}
+.engine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:33vh;overflow:auto;padding:2px;scrollbar-width:thin}
+.engine-card{min-width:0;display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:15px;background:var(--card);text-align:left}
+.engine-card:hover{background:var(--glow);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.engine-card.selected{border-color:var(--acc);background:var(--glow);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent)}
+.engine-avatar{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:11px;background:var(--g);color:#fff;font-size:15px;font-weight:800}
+.engine-copy{display:grid;min-width:0;flex:1;line-height:1.25}
+.engine-copy b{font-size:10px;overflow-wrap:anywhere}
+.engine-copy small{font-size:9px;color:var(--mut);margin-top:4px}
+.engine-check{color:var(--acc);font-size:13px;font-weight:900}
+.engine-auto{grid-column:1/-1}
+.engine-auto .engine-copy b{font-size:11px}
+.engine-empty{grid-column:1/-1;padding:17px;text-align:center;color:var(--mut);font-size:12px;border:1px dashed var(--line);border-radius:14px}
+#mode{font-weight:650}
+@media(max-width:600px){
+ #modelsDlg{width:96vw;max-height:90dvh;padding:15px;border-radius:23px}
+ #modelCards{gap:7px}
+ #modelCards .profile-card{gap:8px;padding:10px;min-height:78px}
+ #modelCards .profile-icon{width:34px;height:34px}
+ #modelCards .profile-card b{font-size:12px}
+ #modelCards .profile-card small{font-size:9px}
+ .engine-grid{grid-template-columns:1fr;max-height:35vh}
+ .engine-card{padding:9px}
+}
+
+
+/* V4 · assistant picker + account access polish */
+#model{display:none!important}
+#chooseModel{min-width:112px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid color-mix(in srgb,var(--acc) 38%,var(--line));background:linear-gradient(145deg,var(--glow),var(--card));border-radius:14px;font-size:11px;font-weight:800;padding:9px 12px;color:var(--ink)}
+#chooseModel:hover{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
+#modelsDlg{width:min(760px,94vw);padding:22px;border-radius:27px;background:var(--card);backdrop-filter:blur(28px) saturate(150%)}
+#modelsDlg .model-dialog{display:grid;gap:14px}
+#modelCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#modelCards .profile-card{display:flex;align-items:center;gap:11px;min-height:91px;padding:13px;border:1px solid var(--line);border-radius:17px;background:color-mix(in srgb,var(--card) 90%,var(--glow));text-align:left}
+#modelCards .profile-card.selected{border-color:var(--acc);background:var(--glow);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 12%,transparent)}
+#modelCards .profile-icon{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:14px;background:var(--glow);font-size:20px}
+#modelCards .profile-card>span:nth-child(2){display:grid;gap:4px;min-width:0;line-height:1.35}
+#modelCards .profile-card b{font-size:13px}
+#modelCards .profile-card small{font-size:10px;color:var(--mut)}
+#modelCards .profile-tag{font-size:8px!important;letter-spacing:.12em;font-weight:850;color:var(--acc)!important}
+.engine-grid{max-height:270px;overflow:auto}
+.auth-pass{position:relative;width:100%}
+.auth-pass input{padding-right:76px}
+.auth-pass button{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 10px;border-radius:10px;color:var(--acc);font-size:11px;font-weight:700}
+#auth form{width:min(430px,100%);padding:clamp(22px,5vw,34px);gap:13px}
+#auth form>small{line-height:1.45}
+#googleSignIn{width:100%}
+#guest{border:1px solid var(--line);background:var(--glow)}
+@media(max-width:600px){
+ #modelsDlg{width:96vw;max-height:91dvh;padding:15px}
+ #modelCards{grid-template-columns:1fr;gap:8px}
+ #modelCards .profile-card{min-height:76px;padding:10px}
+ #modelCards .profile-icon{width:37px;height:37px}
+ #chooseModel{min-width:100px;max-width:122px;padding:8px 9px;font-size:10px}
+}
+
+
+/* Personalización visual de Consejo IA */
+:root{--user-accent:#8054f6;--user-motion:220ms;--user-button-radius:16px;--user-transparency:12%}
+:root{--acc:var(--user-accent);--g:linear-gradient(135deg,var(--user-accent),color-mix(in srgb,var(--user-accent),white 34%));--glow:color-mix(in srgb,var(--user-accent) 13%,transparent)}
+button:not(.appearance-swatch):not(.appearance-custom-color){border-radius:var(--user-button-radius);transition-duration:var(--user-motion)!important}
+input,textarea,select{border-radius:var(--user-button-radius)}
+nav,main{background:color-mix(in srgb,var(--side),transparent var(--user-transparency))}
+dialog:not(#appearanceDlg){background:color-mix(in srgb,var(--card),transparent var(--user-transparency))}
+.box,footer .box,.suggestion-card,.cards button,.profile-card,.model-card,.model-auto{
+ background:color-mix(in srgb,var(--card),transparent var(--user-transparency))
+}
+nav,main,.box,footer .box,.suggestion-card,.cards button,.profile-card,.model-card,.model-auto,.work-menu,dialog{
+ transition-duration:var(--user-motion)!important
+}
+.appearance-dialog{width:min(620px,94vw);max-height:91dvh;padding:0;border:1px solid var(--line);border-radius:27px;color:var(--ink);background:var(--card);box-shadow:0 32px 100px #0007;overflow:hidden}
+.appearance-dialog::backdrop{background:#080611a6;backdrop-filter:blur(5px)}
+.appearance-panel{display:flex;flex-direction:column;max-height:91dvh}
+.appearance-head{display:flex;align-items:center;gap:12px;padding:19px 21px;border-bottom:1px solid var(--line)}
+.appearance-brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.appearance-brand>div{display:grid;line-height:1.3}
+.appearance-brand h2{font-size:19px;margin:0;letter-spacing:-.04em}
+.appearance-brand small{font-size:11px;color:var(--mut)}
+.appearance-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:var(--g);color:white;font-size:19px}
+.appearance-content{padding:17px 21px;overflow:auto;display:grid;gap:13px}
+.appearance-group,.appearance-preview-wrap{padding:14px;border:1px solid var(--line);border-radius:19px;background:color-mix(in srgb,var(--card),transparent 5%)}
+.appearance-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}
+.appearance-label>div{display:grid;line-height:1.4;min-width:0}
+.appearance-label b{font-size:13px}
+.appearance-label small{font-size:10px;color:var(--mut)}
+.appearance-label output,.appearance-value{font-size:11px;font-weight:800;color:var(--acc);white-space:nowrap}
+.appearance-swatches{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.appearance-swatch{width:33px;height:33px;min-width:33px;padding:0;border:3px solid var(--card)!important;border-radius:50%!important;background:var(--swatch)!important;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.appearance-swatch.active{box-shadow:0 0 0 2px var(--acc);transform:scale(1.08)}
+.appearance-custom-color{width:33px;height:33px;border:1px dashed var(--mut);border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;color:var(--mut);font-size:20px}
+.appearance-custom-color input{position:absolute;inset:-8px;width:50px;height:50px;padding:0;border:0;opacity:0;cursor:pointer}
+.appearance-range{width:100%;accent-color:var(--user-accent);padding:0;margin:2px 0;cursor:pointer}
+.appearance-scale{display:flex;justify-content:space-between;color:var(--mut);font-size:9px}
+.appearance-live{font-size:8px;letter-spacing:.12em;color:#23b989;font-weight:900;white-space:nowrap}
+.appearance-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#23b989;margin-right:4px}
+.appearance-preview{padding:13px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--bg),var(--card) 45%)}
+.preview-top{display:flex;align-items:center;gap:7px;font-size:11px}
+.preview-dot{width:9px;height:9px;border-radius:50%;background:var(--user-accent)}
+.preview-top small{margin-left:auto;color:var(--mut);font-size:9px}
+.preview-bubble{width:fit-content;max-width:90%;margin:14px 0 11px auto;padding:9px 13px;border-radius:var(--user-button-radius);background:var(--g);color:white;font-size:11px}
+.preview-actions{display:flex;align-items:center;gap:9px}
+.preview-button{padding:8px 12px!important;background:var(--g)!important;color:white!important;font-size:10px;font-weight:750}
+.preview-actions span{font-size:9px;color:var(--mut)}
+.appearance-footer{display:flex;align-items:center;gap:10px;padding:13px 21px;border-top:1px solid var(--line)}
+.appearance-footer #appearanceSaved{flex:1;min-width:0;color:var(--mut);font-size:9px}
+.appearance-reset{color:var(--mut);font-size:11px}
+.appearance-footer .main-btn{padding:9px 20px}
+@media(max-width:600px){
+ .appearance-dialog{width:96vw;max-height:94dvh;border-radius:22px}
+ .appearance-panel{max-height:94dvh}
+ .appearance-head{padding:15px}
+ .appearance-content{padding:12px;gap:9px}
+ .appearance-group,.appearance-preview-wrap{padding:12px}
+ .appearance-footer{padding:11px 13px;gap:7px}
+ .appearance-footer #appearanceSaved{font-size:8px}
+ .appearance-reset{padding:8px 5px}
+}
+
+
+/* Selector de velocidad inspirado en la referencia, completamente en español */
+#mode{display:none!important}
+.speed-picker{position:relative;z-index:12;flex:0 0 auto}
+.speed-trigger{min-width:104px;display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--card),var(--glow));text-align:left;box-shadow:0 5px 18px #120a2410}
+.speed-trigger:hover{border-color:var(--acc);background:var(--glow)}
+.speed-trigger-bolt{width:31px;height:31px;display:grid;place-items:center;border-radius:11px;background:var(--g);color:white;font-size:22px;line-height:1;font-weight:800}
+.speed-trigger-copy{display:grid;gap:1px;line-height:1.1;min-width:0}
+.speed-trigger-copy small{font-size:8px;letter-spacing:.12em;font-weight:850;color:var(--mut)}
+.speed-trigger-copy b{font-size:11px;white-space:nowrap}
+.speed-trigger-chevron{font-size:15px;color:var(--mut);margin-left:auto;transition:transform .18s}
+.speed-picker.open .speed-trigger-chevron{transform:rotate(180deg)}
+.speed-panel{position:absolute;right:0;bottom:calc(100% + 12px);width:min(440px,calc(100vw - 24px));padding:17px;border:1px solid var(--line);border-radius:23px;background:var(--card);box-shadow:0 25px 80px #09061166;backdrop-filter:blur(28px) saturate(160%);animation:in .2s ease;z-index:40}
+.speed-panel[hidden]{display:none!important}
+.speed-panel-top{display:flex;align-items:center;gap:11px}
+.speed-bolt{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:14px;background:var(--glow);color:var(--acc);font-size:28px;font-weight:800}
+.speed-head-copy{flex:1;min-width:0;display:grid;gap:2px;line-height:1.25}
+.speed-head-copy small{font-size:8px;letter-spacing:.13em;font-weight:850;color:var(--mut)}
+.speed-head-copy b{font-size:21px;letter-spacing:-.045em;color:var(--acc)}
+.speed-head-copy span{font-size:10px;color:var(--mut);line-height:1.35}
+.speed-level-pill{padding:6px 9px;border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line));border-radius:999px;background:var(--glow);font-size:8px;font-weight:900;letter-spacing:.1em;color:var(--acc);white-space:nowrap}
+.speed-reset{width:31px;height:31px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:11px;font-size:19px;color:var(--mut)}
+.speed-range-wrap{margin:19px 2px 0;padding:0 4px}
+#speedRange{appearance:none;-webkit-appearance:none;display:block;width:100%;height:12px;margin:0;padding:0;border:0;border-radius:999px;outline:none;background:linear-gradient(90deg,var(--user-accent) 0%,color-mix(in srgb,var(--user-accent),#c15dff 45%) 100%);box-shadow:inset 0 1px 3px #0002;cursor:pointer}
+#speedRange::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:25px;height:25px;border:4px solid var(--card);border-radius:50%;background:#fff;box-shadow:0 2px 12px #0004,0 0 0 1px color-mix(in srgb,var(--acc) 28%,transparent)}
+#speedRange::-moz-range-thumb{width:17px;height:17px;border:4px solid var(--card);border-radius:50%;background:#fff;box-shadow:0 2px 12px #0004,0 0 0 1px color-mix(in srgb,var(--acc) 28%,transparent)}
+.speed-range-labels{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:9px;font-weight:700;color:var(--mut)}
+.speed-range-labels span:nth-child(2){text-align:center}
+.speed-range-labels span:last-child{text-align:right}
+.speed-info{display:flex;align-items:center;gap:7px;margin-top:14px;padding:9px 11px;border-radius:12px;background:var(--glow);font-size:9px;line-height:1.4;color:var(--mut)}
+.speed-live-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#25c995;box-shadow:0 0 0 3px #25c99520}
+@media(max-width:760px){
+ .speed-picker{order:4}
+ .speed-trigger{min-width:93px;padding-right:8px}
+ .speed-panel{right:-8px;bottom:calc(100% + 10px);width:min(420px,calc(100vw - 18px));padding:14px}
+ .speed-head-copy b{font-size:19px}
+ .speed-range-labels{font-size:8px}
+}
+
+
+/* V7 · Herramientas del menú y paneles auxiliares */
+.utility-dialog{width:min(590px,94vw);max-height:88dvh;padding:19px;border:1px solid var(--line);border-radius:25px;color:var(--ink);background:var(--card);box-shadow:0 28px 90px #0006;overflow:auto}
+.utility-dialog::backdrop{background:#090611a6;backdrop-filter:blur(4px)}
+.utility-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.utility-head>div{display:grid;gap:3px;flex:1}
+.utility-head b{font-size:18px;letter-spacing:-.035em}
+.utility-head small{color:var(--mut);font-size:11px;line-height:1.4}
+.utility-head>button{font-size:19px}
+.utility-foot{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;color:var(--mut)}
+.prompt-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.prompt-card{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--glow);text-align:left}
+.prompt-card:hover{border-color:var(--acc);transform:translateY(-1px)}
+.prompt-icon{font-size:19px}.prompt-title{font-size:12px;font-weight:700;flex:1}.prompt-arrow{color:var(--acc)}
+.utility-empty{grid-column:1/-1;text-align:center;padding:20px;color:var(--mut)}
+#notesArea{min-height:180px;resize:vertical;line-height:1.6}
+.shortcut-list{display:grid;gap:4px}
+.shortcut-list>div,.system-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 3px;border-bottom:1px solid var(--line);font-size:12px}
+.shortcut-list kbd{padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--glow);font:10px ui-monospace,monospace;white-space:nowrap}
+.system-report{display:grid;gap:1px}
+.system-row span{color:var(--mut);flex:0 0 37%}
+.system-row b{text-align:right;font-size:10px;overflow-wrap:anywhere}
+.privacy-copy p{margin:0 0 11px;font-size:12px;line-height:1.6;color:var(--mut)}
+.privacy-copy b{color:var(--ink)}
+.privacy-danger{display:grid;gap:6px;padding:13px;border:1px solid #df526a55;background:#df526a0c;border-radius:14px}
+.privacy-danger b{font-size:12px;color:#df526a}
+.privacy-danger small{font-size:10px;color:var(--mut);line-height:1.4}
+.danger-btn{justify-self:start;border:1px solid #df526a66;color:#df526a;font-size:11px;font-weight:750}
+#app.focus-mode nav{display:none!important}
+#app.focus-mode{gap:0}
+#app.focus-mode main{width:100%;border-radius:25px}
+@media(max-width:700px){
+ .utility-dialog{width:96vw;padding:14px;border-radius:21px}
+ .prompt-cards{grid-template-columns:1fr}
+ .utility-head b{font-size:16px}
+ .utility-foot{font-size:9px}
+ #app.focus-mode main{border-radius:0}
+}
+
+
+.selftest-report{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--glow)}
+.selftest-summary{padding:9px 10px;margin-bottom:7px;border-radius:10px;background:#23b98916;color:#159a75;font-size:11px;font-weight:800}
+.selftest-summary.has-errors{background:#df526a12;color:#df526a}
+.selftest-summary.has-warnings{background:#e5a52b18;color:#b47b12}
+.selftest-row{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px 7px;padding:7px 2px;border-bottom:1px solid var(--line)}
+.selftest-row b{font-size:10px}
+.selftest-row small{grid-column:2;color:var(--mut);font-size:9px;overflow-wrap:anywhere}
+.test-ok{color:#20b486;font-weight:900}.test-fail{color:#df526a;font-weight:900}.test-warn{color:#d69b2d;font-weight:900}
+.selftest-stamp{display:block;margin-top:9px;color:var(--mut);font-size:9px}
+
+
+/* V8 · Acceso más claro, moderno y usable */
+#auth{padding:clamp(14px,4vh,34px);align-items:center;overflow:auto;background:
+ radial-gradient(ellipse at 15% 10%,color-mix(in srgb,var(--user-accent) 24%,transparent),transparent 42%),
+ radial-gradient(ellipse at 90% 90%,#9b5de51c,transparent 38%),
+ var(--bg)}
+#auth form{width:min(460px,100%);gap:13px;padding:clamp(22px,4vw,36px);border:1px solid color-mix(in srgb,var(--user-accent) 18%,var(--line));border-radius:30px;background:color-mix(in srgb,var(--card) 90%,transparent);box-shadow:0 28px 90px #06030c66;backdrop-filter:blur(28px) saturate(150%);text-align:center}
+#auth h1{font-size:clamp(27px,5vw,34px);font-weight:820;letter-spacing:-.055em}
+#auth .logo.big{width:58px;height:58px;margin:auto;padding:9px}
+#auth .seg{padding:4px;border:1px solid var(--line);border-radius:16px;background:var(--glow)}
+#auth .seg button{min-height:42px;border-radius:13px;font-size:13px;font-weight:700}
+#auth .seg .on{background:var(--card);box-shadow:0 3px 12px #0002}
+#auth input{min-height:49px;padding:12px 15px;border-radius:15px;background:color-mix(in srgb,var(--card) 92%,transparent);border-color:var(--line);font-size:14px}
+#auth .auth-pass button{right:6px;min-height:34px;padding:6px 10px;border-radius:10px;background:var(--glow);font-size:10px}
+#auth .main-btn,#auth #pkin,#auth #guest{min-height:48px;border-radius:15px;font-size:13px;font-weight:750}
+#auth #pkin,#auth #guest{background:var(--glow);border:1px solid var(--line)}
+#auth #googleSignIn{width:100%}
+#auth .google-login{min-height:48px;border-radius:15px}
+#auth .google-note{font-size:10px;line-height:1.5}
+#auth>form>small:not(.google-note){font-size:10px;line-height:1.5;color:var(--mut)}
+#err{display:block;min-height:1.4em;padding:0 4px;color:#e16a7b;font-size:11px;line-height:1.5}
+
+
+.auth-tagline{margin:-5px 0 5px;color:var(--mut);font-size:12px;line-height:1.5}
+#auth form:before{content:"";display:block;width:64px;height:4px;margin:-36px auto 22px;border-radius:99px;background:var(--g);opacity:.9}
+@media(max-width:600px){#auth form:before{margin:-23px auto 16px}}
+
+
+/* V9 · Acabado visual, estados de carga y controles accesibles */
+:root{--chat-width:900px}
+#chat .col{max-width:var(--chat-width)}
+#chat{scrollbar-gutter:stable;overscroll-behavior:contain}
+.ai{max-width:100%;padding:15px 17px;margin:14px 0 7px;border:1px solid var(--line);border-radius:20px 20px 20px 7px;background:color-mix(in srgb,var(--card) 78%,transparent);box-shadow:0 8px 28px #1008200a;line-height:1.8}
+.ai h3{letter-spacing:-.025em;margin:19px 0 8px}
+.ai .code{border:1px solid #ffffff1c;border-radius:14px;margin:10px 0}
+.me{max-width:min(86%,760px);line-height:1.7;padding:12px 17px}
+.tools{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 10px 2px}
+.tools button{font-size:10px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--glow)}
+#status{min-height:19px;line-height:1.4;padding:3px 12px}
+#status.bad{background:#e0456b18;color:#e16a7b}
+#reconnectAI:disabled{opacity:.55;cursor:wait}
+#auth{min-height:100dvh}
+#auth form{animation:authEnter .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes authEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){
+ .ai{padding:13px;border-radius:17px 17px 17px 6px}
+ .me{max-width:91%}
+ #chat{scrollbar-gutter:auto}
+}
+@media(prefers-reduced-motion:reduce){#auth form{animation:none!important}}
+
+
+/* V10 · Respuestas con estado y centro de conexiones */
+.providers-dialog{width:min(650px,94vw);max-height:88dvh;padding:20px;border:1px solid var(--line);border-radius:27px;background:var(--card);color:var(--ink);box-shadow:0 30px 100px #0007;overflow:auto}
+.providers-dialog::backdrop{background:#090611b3;backdrop-filter:blur(5px)}
+.providers-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.providers-title{display:flex;align-items:center;gap:11px;flex:1}
+.providers-title>div{display:grid;gap:3px}
+.providers-title b{font-size:19px;letter-spacing:-.04em}
+.providers-title small{font-size:10px;color:var(--mut)}
+.providers-logo{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:var(--g);color:white;font-size:25px}
+.provider-summary{display:flex;align-items:center;gap:9px;padding:11px 13px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:var(--glow);font-size:10px;color:var(--mut)}
+.provider-summary b{font-size:10px;line-height:1.4}
+.provider-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#d9a441;box-shadow:0 0 0 4px #d9a44122}
+.provider-list{display:grid;gap:8px}
+.provider-card{padding:12px 13px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--card),transparent 2%)}
+.provider-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.provider-card-top>b{font-size:12px}
+.provider-state{padding:5px 8px;border:1px solid var(--line);border-radius:99px;font-size:8px;font-weight:850;white-space:nowrap}
+.provider-card.ok .provider-state{color:#1ca77b;background:#1ca77b12;border-color:#1ca77b35}
+.provider-card.warn .provider-state{color:#bf8a24;background:#d9a44112;border-color:#d9a44135}
+.provider-card.bad .provider-state{color:#d65369;background:#d6536912;border-color:#d6536935}
+.provider-card p{margin:7px 0 4px;font-size:10px;line-height:1.45;color:var(--mut)}
+.provider-card>small{font-size:9px;color:var(--mut)}
+.provider-explainer{margin-top:13px;padding:12px 13px;border:1px solid #d9a44133;border-radius:14px;background:#d9a4410b}
+.provider-explainer b{font-size:10px}
+.provider-explainer p{margin:6px 0 0;font-size:9px;line-height:1.5;color:var(--mut)}
+.providers-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.providers-actions>span{font-size:9px;color:var(--mut)}
+.providers-actions button{font-size:10px;padding:9px 13px}
+.message-state{display:flex;align-items:center;gap:8px;width:fit-content;max-width:min(88%,620px);margin:5px auto 15px 14px;padding:8px 11px;border:1px solid var(--line);border-radius:12px;background:var(--glow);font-size:10px;color:var(--mut)}
+.state-indicator{width:7px;height:7px;flex:none;border-radius:50%;background:var(--acc);animation:messagePulse 1s ease-in-out infinite alternate}
+@keyframes messagePulse{to{opacity:.35;transform:scale(.72)}}
+.message-failure{display:flex;align-items:flex-start;gap:9px;width:fit-content;max-width:min(92%,680px);margin:5px auto 18px 14px;padding:11px 12px;border:1px solid #dc586a55;border-radius:14px;background:#dc586a0d}
+.failure-icon{width:19px;height:19px;flex:none;display:grid;place-items:center;border-radius:50%;background:#dc586a1a;color:#d65369;font-size:11px;font-weight:900}
+.failure-copy{flex:1;min-width:0;color:var(--mut);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.retry-message{flex:none;padding:7px 10px;border:1px solid #dc586a55;border-radius:10px;color:#d65369;font-size:10px;font-weight:800}
+.me{white-space:pre-wrap;overflow-wrap:anywhere}
+#status{max-width:94%;margin:8px auto 0}
+@media(max-width:600px){
+ .providers-dialog{width:96vw;padding:14px;border-radius:21px}
+ .providers-actions{align-items:flex-start;flex-direction:column}
+ .providers-actions button{width:100%}
+ .provider-card-top{align-items:flex-start;flex-direction:column}
+ .message-failure{max-width:96%;margin-left:4px}
+}
+
+
+.provider-check-line{margin:6px 0 2px!important;font-size:10px!important;color:var(--ink)!important}
+.provider-detail{margin:3px 0!important;padding-left:8px;border-left:2px solid color-mix(in srgb,var(--acc) 35%,transparent);font-size:9px!important}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   CONSEJO IA · V1 / ONE UI 1.0
+   Rediseño visual basado en paneles translúcidos y controles táctiles.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --oneui-accent:#7655ff;
+  --oneui-accent-2:#a17bff;
+  --oneui-blue:#3d64ff;
+  --oneui-glass:rgba(34,29,76,.68);
+  --oneui-edge:rgba(213,205,255,.19);
+  --oneui-shadow:0 24px 80px rgba(5,5,30,.34);
+}
+:root[data-t=dark]{
+  --bg:#08091c;
+  --side:rgba(23,24,66,.76);
+  --card:rgba(43,43,104,.48);
+  --line:rgba(226,222,255,.16);
+  --ink:#f8f7ff;
+  --mut:#b8b7d7;
+  --acc:#a18aff;
+  --glow:rgba(126,101,255,.2);
+  --g:linear-gradient(122deg,#6244f5 0%,#885bff 54%,#4975ff 100%);
+  --sh:0 22px 80px rgba(2,4,28,.42);
+}
+:root:not([data-t=dark]){
+  --bg:#eeefff;
+  --side:rgba(255,255,255,.72);
+  --card:rgba(255,255,255,.65);
+  --line:rgba(82,75,155,.14);
+  --ink:#191735;
+  --mut:#696789;
+  --acc:#6848ee;
+  --glow:rgba(118,85,255,.12);
+  --g:linear-gradient(122deg,#6848f5 0%,#9871ff 53%,#5279ff 100%);
+  --sh:0 22px 75px rgba(47,37,117,.12);
+}
+html{background:var(--bg)}
+body{
+  background:
+    radial-gradient(ellipse at 4% 2%,rgba(76,75,255,.42),transparent 37%),
+    radial-gradient(ellipse at 95% 9%,rgba(153,83,255,.33),transparent 36%),
+    radial-gradient(ellipse at 80% 100%,rgba(45,93,255,.25),transparent 40%),
+    linear-gradient(135deg,#0a0a25 0%,#17113a 47%,#080b26 100%);
+  color:var(--ink);
+  letter-spacing:-.012em;
+}
+:root:not([data-t=dark]) body{
+  background:
+    radial-gradient(ellipse at 4% 2%,rgba(124,114,255,.27),transparent 38%),
+    radial-gradient(ellipse at 95% 9%,rgba(196,135,255,.23),transparent 36%),
+    linear-gradient(135deg,#e8eaff 0%,#f6efff 55%,#e9edff 100%);
+}
+#app{
+  gap:16px;
+  padding:16px;
+  max-width:1920px;
+  margin:0 auto;
+}
+nav,main{
+  border:1px solid var(--oneui-edge);
+  border-radius:32px;
+  background:var(--oneui-glass);
+  box-shadow:var(--oneui-shadow);
+  backdrop-filter:blur(34px) saturate(155%);
+  -webkit-backdrop-filter:blur(34px) saturate(155%);
+}
+:root:not([data-t=dark]) nav,
+:root:not([data-t=dark]) main{
+  background:rgba(255,255,255,.67);
+  border-color:rgba(255,255,255,.74);
+}
+nav{
+  width:318px;
+  padding:18px 15px 15px;
+  gap:6px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(177,158,255,.35) transparent;
+}
+nav:before{
+  content:"";
+  display:block;
+  flex:0 0 3px;
+  width:58px;
+  margin:0 0 5px 11px;
+  border-radius:99px;
+  background:linear-gradient(90deg,#8b68ff,#70a0ff);
+  box-shadow:0 0 22px rgba(137,104,255,.55);
+}
+nav>button{
+  min-height:47px;
+  width:100%;
+  padding:10px 13px;
+  border-radius:17px;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:650;
+  text-align:left;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  transition:background .2s ease,transform .2s ease,border-color .2s ease;
+}
+nav>button:hover{
+  background:rgba(142,119,255,.15);
+  transform:translateX(2px);
+}
+nav>button:active{transform:scale(.985)}
+nav>button svg{width:19px;height:19px;color:var(--mut)}
+nav>#new{
+  min-height:57px;
+  padding:12px 18px;
+  margin-bottom:5px;
+  border-radius:19px;
+  justify-content:center;
+  color:#fff!important;
+  background:linear-gradient(115deg,#6645f4,#9b70ff 58%,#4c79ff);
+  box-shadow:0 12px 30px rgba(101,73,242,.35),inset 0 1px rgba(255,255,255,.38);
+  font-size:14px;
+  font-weight:780;
+}
+nav>#new svg{color:#fff}
+nav>#search,nav>input{
+  min-height:51px;
+  padding:12px 16px;
+  margin:2px 0 8px;
+  border:1px solid var(--oneui-edge);
+  border-radius:19px;
+  background:rgba(137,131,205,.12);
+  color:var(--ink);
+}
+#list{padding:2px 0 9px}
+#list p{
+  margin:12px 10px 5px;
+  color:var(--mut);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.12em;
+}
+.row{
+  align-items:center;
+  gap:4px;
+  min-height:48px;
+  margin:3px 0;
+  padding:3px 5px 3px 10px;
+  border:1px solid transparent;
+  border-radius:17px;
+}
+.row.on{
+  background:rgba(132,111,255,.17);
+  border-color:rgba(167,149,255,.24);
+}
+.row button:first-child{
+  min-width:0;
+  flex:1;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  text-align:left;
+}
+.row button:not(:first-child){
+  width:34px;
+  height:34px;
+  padding:6px;
+  border-radius:11px;
+}
+.oneui-version-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:74px;
+  width:100%;
+  margin-top:auto;
+  padding:12px 14px;
+  border:1px solid rgba(192,174,255,.29);
+  border-radius:23px;
+  background:linear-gradient(120deg,rgba(112,81,239,.24),rgba(100,119,255,.12));
+  box-shadow:inset 0 1px rgba(255,255,255,.13),0 10px 28px rgba(9,7,36,.12);
+}
+.oneui-version-mark{
+  width:43px;height:43px;flex:none;
+  display:grid;place-items:center;
+  border-radius:15px;
+  background:linear-gradient(140deg,#7652fa,#a16bff 58%,#537dff);
+  box-shadow:0 7px 18px rgba(98,68,239,.35);
+}
+.oneui-version-mark svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.oneui-version-copy{display:grid;gap:2px;min-width:0;line-height:1.2}
+.oneui-version-copy b{font-size:13px;font-weight:820;color:var(--ink)}
+.oneui-version-copy small{font-size:10px;color:var(--mut);font-weight:650;letter-spacing:.035em}
+.oneui-version-dot{width:8px;height:8px;margin-left:auto;border-radius:50%;background:#55d6a5;box-shadow:0 0 0 4px rgba(85,214,165,.12),0 0 16px rgba(85,214,165,.55)}
+main{
+  min-width:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+header{
+  min-height:76px;
+  padding:12px 22px;
+  gap:13px;
+  border-bottom:1px solid var(--oneui-edge);
+  background:rgba(255,255,255,.035);
+}
+.brand{gap:12px}
+.brand strong{
+  font-size:17px;
+  font-weight:820;
+  letter-spacing:-.04em;
+}
+.logo{
+  width:43px;height:43px;
+  padding:8px;
+  border-radius:15px;
+  background:linear-gradient(140deg,#6c4bf0,#a26dff 57%,#527aff);
+  box-shadow:0 8px 22px rgba(105,74,239,.35),inset 0 1px rgba(255,255,255,.38);
+}
+.secure-pill{
+  padding:8px 14px;
+  border:1px solid rgba(181,158,255,.25);
+  border-radius:999px;
+  background:rgba(127,101,255,.15);
+  color:#c0adff;
+  font-size:11px;
+  font-weight:780;
+}
+header>button:not(#menu){
+  min-height:41px;
+  padding:8px 16px;
+  border:1px solid var(--oneui-edge);
+  border-radius:999px;
+  background:rgba(138,126,207,.11);
+  font-size:12px;
+  font-weight:700;
+}
+#chat{
+  flex:1;
+  min-height:0;
+  padding:clamp(18px,3vw,38px);
+  scrollbar-width:thin;
+  scrollbar-color:rgba(164,141,255,.35) transparent;
+}
+.col{max-width:1040px}
+.hi{
+  max-width:1100px;
+  margin:0 auto;
+  padding:clamp(16px,4vh,48px) 0 22px;
+  text-align:center;
+}
+.hi .logo.big{
+  width:86px;height:86px;
+  padding:18px;
+  margin:0 auto 6px;
+  border-radius:27px;
+  box-shadow:0 14px 36px rgba(102,72,241,.36),0 0 45px rgba(133,94,255,.17);
+}
+.hi h2{
+  max-width:940px;
+  margin:12px auto 12px;
+  font-size:clamp(31px,4.2vw,56px);
+  line-height:1.08;
+  letter-spacing:-.06em;
+  font-weight:850;
+  text-wrap:balance;
+}
+.welcome-sub{
+  max-width:850px;
+  margin:0 auto 28px;
+  color:var(--mut);
+  font-size:clamp(13px,1.4vw,17px);
+  line-height:1.55;
+  text-wrap:balance;
+}
+.cards{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  max-width:1050px;
+  margin:28px auto 0;
+}
+.cards button{
+  min-height:103px;
+  padding:17px 19px;
+  gap:15px;
+  border:1px solid rgba(211,202,255,.2);
+  border-radius:25px;
+  background:linear-gradient(130deg,rgba(161,149,224,.19),rgba(87,91,174,.12));
+  box-shadow:inset 0 1px rgba(255,255,255,.13),0 9px 25px rgba(7,7,32,.08);
+  backdrop-filter:blur(18px);
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.cards button:hover{
+  transform:translateY(-3px);
+  border-color:rgba(185,163,255,.55);
+  background:linear-gradient(130deg,rgba(161,139,255,.25),rgba(87,116,230,.17));
+}
+.suggestion-icon{
+  width:54px;height:54px;flex:none;
+  display:grid;place-items:center;
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(116,80,250,.92),rgba(91,111,255,.86));
+  color:#fff;
+  box-shadow:0 8px 20px rgba(80,59,206,.28),inset 0 1px rgba(255,255,255,.28);
+}
+.suggestion-icon svg{width:25px;height:25px}
+.suggestion-copy{display:grid;gap:4px;line-height:1.35;min-width:0}
+.suggestion-copy strong{font-size:14px;font-weight:800;color:var(--ink)}
+.suggestion-copy small{font-size:11px;line-height:1.4;color:var(--mut)}
+.me{
+  margin:20px 0 13px auto;
+  padding:14px 19px;
+  border-radius:23px 23px 7px 23px;
+  background:linear-gradient(125deg,#6748f1,#9970ff 58%,#527bff);
+  box-shadow:0 9px 25px rgba(99,72,237,.2);
+  font-size:14px;
+}
+.ai{
+  max-width:900px;
+  padding:12px 3px;
+  font-size:14px;
+  line-height:1.8;
+}
+.code{
+  border:1px solid var(--oneui-edge);
+  border-radius:18px;
+  background:rgba(7,8,30,.72);
+}
+.tools button{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--glow);
+  font-size:11px;
+}
+footer{
+  padding:8px 20px 18px;
+  background:linear-gradient(180deg,transparent,rgba(12,10,37,.08));
+}
+footer .box{
+  max-width:1100px;
+  padding:14px 15px 12px;
+  border:1px solid rgba(211,202,255,.34);
+  border-radius:29px;
+  background:linear-gradient(135deg,rgba(69,63,132,.5),rgba(47,50,105,.39));
+  box-shadow:0 15px 46px rgba(4,5,29,.2),inset 0 1px rgba(255,255,255,.14);
+  backdrop-filter:blur(30px) saturate(155%);
+}
+footer textarea{
+  min-height:65px;
+  max-height:190px;
+  padding:9px 12px 14px;
+  border:0;
+  outline:0;
+  resize:vertical;
+  background:transparent;
+  box-shadow:none;
+  color:var(--ink);
+  font-size:15px;
+}
+footer textarea:focus{outline:0;box-shadow:none}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar>button:not(#send){
+  width:42px;height:42px;flex:none;
+  padding:9px;
+  border:1px solid rgba(221,215,255,.16);
+  border-radius:15px;
+  background:rgba(153,145,219,.13);
+}
+#chooseModel,.speed-trigger,.work-trigger{
+  min-height:46px;
+  border:1px solid rgba(216,207,255,.23);
+  border-radius:18px;
+  background:linear-gradient(130deg,rgba(147,128,224,.2),rgba(86,96,173,.12));
+  box-shadow:inset 0 1px rgba(255,255,255,.12);
+}
+#chooseModel{padding:9px 14px;font-size:11px}
+.speed-trigger{padding:6px 12px 6px 7px}
+.work-picker{min-width:195px;flex:0 1 230px}
+.work-trigger{width:100%;padding:6px 11px}
+.speed-panel,.work-menu{
+  border:1px solid rgba(211,202,255,.27);
+  border-radius:23px;
+  background:rgba(29,27,72,.96);
+  box-shadow:0 22px 65px rgba(3,4,28,.45);
+  backdrop-filter:blur(32px);
+}
+#send{
+  width:52px;height:48px;
+  margin-left:auto;
+  border-radius:17px;
+  background:linear-gradient(130deg,#6847f1,#a06dff 57%,#4c78ff);
+  box-shadow:0 9px 24px rgba(94,67,234,.3),inset 0 1px rgba(255,255,255,.3);
+}
+#send svg{width:23px;height:23px}
+#status{
+  margin:7px auto 0;
+  padding:0 10px;
+  font-size:10px;
+  color:var(--mut);
+}
+#auth{
+  background:
+    radial-gradient(ellipse at 10% 0,rgba(88,86,255,.35),transparent 45%),
+    radial-gradient(ellipse at 100% 100%,rgba(165,89,255,.23),transparent 42%),
+    #090a22;
+}
+#auth form{
+  border:1px solid rgba(220,211,255,.22);
+  border-radius:31px;
+  background:rgba(35,32,82,.76);
+  box-shadow:0 30px 90px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.13);
+  backdrop-filter:blur(34px) saturate(150%);
+}
+#auth h1{font-weight:850;letter-spacing:-.055em}
+#auth input{
+  border-color:rgba(215,206,255,.16);
+  background:rgba(11,12,41,.3);
+}
+#auth .seg{background:rgba(11,12,41,.26);border:1px solid rgba(220,211,255,.13)}
+#auth .seg .on{background:rgba(140,111,255,.2)}
+#auth #guest,#auth #pkin{
+  background:rgba(140,120,220,.15);
+  border-color:rgba(215,206,255,.17);
+}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid rgba(171,145,255,.75);
+  outline-offset:3px;
+}
+@media(max-width:1000px){
+  nav{width:285px}
+  .cards{gap:10px}
+  .cards button{min-height:94px;padding:14px}
+}
+@media(max-width:760px){
+  #app{padding:0;gap:0}
+  nav{
+    inset:8px auto 8px 8px;
+    width:min(325px,88vw);
+    border-radius:29px;
+    padding:16px 13px;
+    background:rgba(25,23,72,.96);
+    border:1px solid rgba(211,202,255,.25);
+  }
+  main{border:0;border-radius:0;background:transparent}
+  header{min-height:66px;padding:9px 13px}
+  header .brand strong{font-size:15px}
+  header .logo{width:39px;height:39px}
+  #role{display:none}
+  #chat{padding:15px 13px}
+  .hi{padding:4vh 0 18px}
+  .hi .logo.big{width:70px;height:70px;border-radius:23px}
+  .hi h2{font-size:clamp(29px,8vw,40px);margin-top:10px}
+  .welcome-sub{font-size:12px;margin-bottom:17px}
+  .cards{grid-template-columns:1fr;gap:9px;margin-top:16px}
+  .cards button{min-height:76px;padding:11px 13px;border-radius:21px}
+  .suggestion-icon{width:46px;height:46px;border-radius:16px}
+  footer{padding:7px 9px calc(9px + env(safe-area-inset-bottom))}
+  footer .box{padding:10px;border-radius:24px}
+  footer textarea{min-height:54px;font-size:14px}
+  .bar{gap:5px}
+  .bar>button:not(#send){width:36px;height:36px;padding:7px;border-radius:13px}
+  #chooseModel{min-width:94px;max-width:126px;padding:7px 8px;font-size:10px}
+  .speed-picker{order:4}
+  .speed-trigger{min-height:41px}
+  .work-picker{order:5;flex:1 1 100%;min-width:0}
+  .work-trigger{min-height:42px}
+  #send{width:43px;height:41px;border-radius:14px}
+  #status{font-size:9px}
+  #export,#copyLast{display:none}
+}
+@media(max-width:390px){
+  header{gap:7px}
+  header .brand{gap:7px}
+  header .brand strong{font-size:13px}
+  .bar{gap:4px}
+  #chooseModel{max-width:108px}
+  .speed-trigger{min-width:92px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+</style>
+</head>
+<body>
+<section id="auth">
+<form id="login">
+<svg class="logo big" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5"/><circle cx="8.5" cy="14.5" r="5"/><circle cx="15.5" cy="14.5" r="5"/></svg>
+<h1>Consejo IA</h1>
+<p class="auth-tagline">Tu espacio inteligente para crear, aprender y construir.</p>
+<div class="seg"><button type="button" id="tin" class="on">Iniciar sesión</button><button type="button" id="tup">Crear cuenta</button></div>
+<input id="user" placeholder="Usuario o correo electrónico" required maxlength="160" autocomplete="username" aria-label="Usuario o correo electrónico">
+<div class="auth-pass"><input id="pass" type="password" placeholder="Contraseña (mínimo 8)" minlength="8" required autocomplete="current-password" aria-label="Contraseña"><button type="button" id="togglePass" aria-label="Mostrar contraseña">Mostrar</button></div>
+<div class="auth-pass" id="pass2Wrap" hidden><input id="pass2" type="password" placeholder="Repite la contraseña" autocomplete="new-password" aria-label="Repite la contraseña"><button type="button" id="togglePass2" aria-label="Mostrar contraseña">Mostrar</button></div>
+<button class="main-btn" id="go" value="in">Iniciar sesión</button>
+<button type="button" id="pkin">Entrar con llave de acceso</button>
+<div class="google-separator"><span>o continúa con</span></div>
+<div id="googleSignIn">
+  <button type="button" id="googleLogin" class="google-login"><span class="google-g">G</span><span>Continuar con Google</span></button>
+</div>
+<small class="google-note">El perfil y los chats se guardan en este navegador; no se sincronizan entre dispositivos.</small>
+<button type="button" id="guest">Probar como invitado</button>
+<small>Cuentas locales: tus chats se cifran en este navegador. Una contraseña olvidada no se puede recuperar.</small>
+<small id="err" role="alert"></small>
+</form>
+</section>
+<div id="app" hidden>
+<nav id="nav">
+<button class="main-btn" id="new">Nuevo chat</button>
+<input id="search" placeholder="Buscar en tus chats" aria-label="Buscar">
+<div id="list"></div>
+<button id="opts">Instrucciones</button>
+<button id="promptLibrary" type="button">📚 Biblioteca de prompts</button>
+<button id="quickNotes" type="button">📝 Notas rápidas</button>
+<button id="customize" type="button">🎨 Personalización</button>
+<button id="theme">Modo claro u oscuro</button>
+<button id="focusMode" type="button">⛶ Modo concentración</button>
+<button id="shortcuts" type="button">⌨️ Atajos de teclado</button>
+<button id="systemInfo" type="button">ⓘ Información del sistema</button>
+<button id="reconnectAI" type="button">↻ Reconectar motores de IA</button>
+<button id="selfTest" type="button">🧪 Autodiagnóstico</button>
+<button id="privacyCenter" type="button">🔐 Privacidad y datos</button>
+<button id="exportAll" type="button">⇩ Exportar todos los chats</button>
+<button id="better">Mejorar diseño</button>
+<button id="undo">Deshacer diseño</button>
+<button id="me">Mi perfil</button>
+<button id="backup">Copia de seguridad</button>
+<button id="importBackup">Restaurar copia</button><input id="backupFile" type="file" accept="application/json,.json" hidden>
+<button id="providerCenter" type="button">🔌 Conexiones de IA</button>
+<button id="diagnostics">Estado de servicios</button>
+<button id="clearChat">Limpiar chat actual</button>
+<button id="admin" hidden>✦ Centro de actualizaciones</button>
+<button id="manageUsers" hidden>👥 Usuarios de este navegador</button>
+<button id="wipe">Borrar mi perfil</button>
+<button id="out">Cerrar sesión</button>
+<div class="oneui-version-card" aria-label="Consejo IA versión 1 One UI 1.0">
+  <span class="oneui-version-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M12 3.2c-2.2-1.7-5.4-.1-5.4 2.8-2.8.2-4.3 3.1-2.8 5.4-1.7 2.2-.1 5.4 2.8 5.4.2 2.8 3.1 4.3 5.4 2.8 2.2 1.7 5.4.1 5.4-2.8 2.8-.2 4.3-3.1 2.8-5.4 1.7-2.2.1-5.4-2.8-5.4-.2-2.8-3.1-4.3-5.4-2.8Z"/><path d="M12 5.8v12.4M8 9.1c1.4-.1 2.4.7 2.8 1.8M16 9.1c-1.4-.1-2.4.7-2.8 1.8M8.1 15c1.3.1 2.2-.5 2.7-1.5M15.9 15c-1.3.1-2.2-.5-2.7-1.5"/></svg>
+  </span>
+  <span class="oneui-version-copy"><b>Consejo IA</b><small>V1 · One UI 1.0</small></span>
+  <span class="oneui-version-dot" aria-hidden="true"></span>
+</div>
+</nav>
+<main>
+<header><button id="menu" aria-label="Ver chats">☰</button><div class="brand"><svg class="logo " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5"/><circle cx="8.5" cy="14.5" r="5"/><circle cx="15.5" cy="14.5" r="5"/></svg><div><strong>Consejo IA</strong></div></div><span class="secure-pill" id="role"></span><button id="export">Exportar</button><button id="copyLast" title="Copiar última respuesta" aria-label="Copiar última respuesta">Copiar</button></header>
+<div id="chat"><div class="col" id="msgs"></div></div>
+<footer><div class="box"><img id="prev" alt="Foto adjunta" hidden>
+<textarea id="q" rows="2" aria-label="Mensaje" placeholder="Escribe tu mensaje"></textarea>
+<div class="bar"><button id="photo">Foto</button><input id="pic" type="file" accept="image/*" hidden><button id="clip">Archivo</button><input id="file" type="file" accept=".txt,.md,.csv,.json,.srt,.js,.html,.py" hidden>
+<button id="mic" type="button">🎤 Hablar</button><select id="model" aria-label="Asistente" hidden><option value="bleck1">BLECK 1</option><option value="shot1">SHOT 1</option><option value="pixel">PIXEL</option><option value="orbit">ORBIT</option><option value="brujula">BRÚJULA</option></select><button id="chooseModel" type="button" title="Elegir asistente">⌘ BLECK 1 ▾</button><select id="mode" aria-label="Profundidad de pensamiento" hidden><option value="1" selected>Rápido</option><option value="3">Equilibrado</option><option value="14">Profundo</option></select>
+<div class="speed-picker" id="speedPicker">
+  <button type="button" class="speed-trigger" id="speedTrigger" aria-expanded="false" aria-controls="speedPanel">
+    <span class="speed-trigger-bolt">ϟ</span><span class="speed-trigger-copy"><small>RESPUESTA</small><b id="speedTriggerName">Rápido</b></span><span class="speed-trigger-chevron">⌃</span>
+  </button>
+  <section class="speed-panel" id="speedPanel" hidden aria-label="Configurar velocidad de respuesta">
+    <div class="speed-panel-top">
+      <span class="speed-bolt">ϟ</span>
+      <div class="speed-head-copy"><small>AJUSTE DE RESPUESTA</small><b id="speedPanelTitle">Rápido</b><span id="speedPanelDescription">Una llamada principal para responder más directamente.</span></div>
+      <span class="speed-level-pill" id="speedLevelPill">RÁPIDO</span>
+      <button type="button" class="speed-reset" id="speedReset" aria-label="Restablecer velocidad" title="Restablecer">↺</button>
+    </div>
+    <div class="speed-range-wrap">
+      <input id="speedRange" type="range" min="0" max="2" step="1" value="0" aria-label="Nivel de trabajo de la IA">
+      <div class="speed-range-labels"><span>Rápido</span><span>Equilibrado</span><span>Profundo</span></div>
+    </div>
+    <div class="speed-info"><span class="speed-live-dot"></span><span id="speedInfo">Prioriza una respuesta rápida.</span></div>
+  </section>
+</div><select id="workMode" aria-label="Modo de trabajo" hidden>
+<option value="auto">Modo adaptable</option><option value="research">Investigador</option><option value="tutor">Tutor paso a paso</option><option value="creator">Creador de contenido</option><option value="developer">Arquitecto de código</option><option value="analyst">Analista crítico</option><option value="planner">Director de proyectos</option><option value="writer">Escritor profesional</option><option value="translator">Traductor natural</option><option value="debate">Debate y contrapunto</option><option value="auditor">Auditor de precisión</option><option value="ideas">Laboratorio de ideas</option><option value="simplify">Explícalo fácil</option><option value="brujula">BRÚJULA</option>
+</select>
+<div class="work-picker" id="workPicker">
+<button type="button" class="work-trigger" id="workTrigger" aria-haspopup="dialog" aria-expanded="false">
+<span class="work-trigger-icon" id="workTriggerIcon">✦</span><span class="work-trigger-copy"><small>MODO DE TRABAJO</small><b id="workTriggerName">Modo adaptable</b></span><span class="work-chevron">⌄</span>
+</button>
+<div class="work-menu" id="workMenu" hidden>
+<div class="work-menu-head"><div><b>Elige cómo trabajar</b><small>Un estilo distinto para cada tarea</small></div><span>✦ CONSEJO IA</span></div>
+<div class="work-options" id="workOptions"></div>
+<div class="work-menu-foot">El modo cambia las instrucciones, no conecta servicios nuevos.</div>
+</div>
+</div>
+<button id="send" class="main-btn">Enviar</button></div>
+</div><span id="status" role="status">Buscando modelos…</span></footer>
+</main>
+</div>
+<dialog id="adminStudioDlg">
+  <section class="admin-studio">
+    <header class="studio-head">
+      <div class="studio-brand"><span class="studio-mark">✦</span><div><b>Centro de actualizaciones</b><small>Asistente de administración · Consejo IA</small></div></div>
+      <button type="button" id="closeStudio" aria-label="Cerrar">✕</button>
+    </header>
+    <div class="studio-note">Aquí puedes conversar sobre mejoras, errores y nuevas funciones. El asistente usa los modelos gratuitos disponibles en Consejo IA.</div>
+    <div id="studioMessages" class="studio-messages"><div class="studio-welcome"><span>✦</span><b>¿Qué vamos a mejorar?</b><p>Cuéntame qué quieres cambiar en Consejo IA. Puedo ayudarte a preparar instrucciones y código para la siguiente versión.</p></div></div>
+    <form id="studioForm" class="studio-composer">
+      <textarea id="studioInput" rows="2" placeholder="Ej. Haz que el selector de modelos cargue más rápido…" aria-label="Mensaje para el asistente de administración"></textarea>
+      <button class="main-btn" type="submit" id="studioSend">Enviar</button>
+    </form>
+    <small class="studio-disclaimer">Nota: este asistente integrado no es una conexión directa con esta conversación de ChatGPT y no puede sobrescribir por sí solo el archivo HTML. Para aplicar cambios, genera instrucciones o código y actualiza el archivo de la app.</small>
+  </section>
+</dialog>
+<dialog id="modelsDlg"><form method="dialog" class="model-dialog">
+  <div class="model-head"><div><h3>Elige tu asistente</h3><small>Elige una personalidad y, si quieres, un motor conectado. Los motores solo aparecen si el proveedor los ofrece.</small></div><button type="button" id="closeModels" aria-label="Cerrar">✕</button></div>
+  <div id="modelCards" class="model-grid"></div>
+  <div class="engine-head"><div><b>Motores de IA disponibles</b><small>Se actualizan desde los servicios conectados.</small></div><span id="engineCount">Buscando…</span></div>
+  <input id="modelSearch" class="model-search" type="search" placeholder="Buscar Claude, GPT, Gemini, DeepSeek, Qwen…" aria-label="Buscar motores de IA">
+  <div id="engineCards" class="engine-grid"></div>
+  <small class="model-note">BLECK 1 programa · SHOT 1 resuelve tareas generales · PIXEL crea · ORBIT analiza · BRÚJULA organiza acciones. Los motores requieren disponibilidad real del proveedor.</small>
+</form></dialog>
+<dialog id="dlg"><form method="dialog"><p>¿Cómo quieres que te responda?</p><textarea id="custom" rows="4" placeholder="Ej: respuestas cortas, para guiones de Shorts"></textarea><button class="main-btn">Guardar</button></form></dialog>
+<dialog id="pdlg"><form method="dialog"><h3 id="pname"></h3><small id="pinfo"></small><input id="pkpass" type="password" placeholder="Tu contraseña, para activar la llave" autocomplete="current-password"><button type="button" class="main-btn" id="pkon">Activar llave de acceso</button><small id="pmsg" role="status"></small><button>Cerrar</button></form></dialog>
+<dialog id="adlg"><form method="dialog"><h3>Usuarios de este navegador</h3><small>Control local: no es seguridad de servidor. No puedes leer los chats de otros.</small><div id="users"></div><button>Cerrar</button></form></dialog>
+
+<dialog id="appearanceDlg" class="appearance-dialog" aria-labelledby="appearanceTitle">
+  <section class="appearance-panel">
+    <header class="appearance-head">
+      <div class="appearance-brand">
+        <span class="appearance-mark">✦</span>
+        <div><h2 id="appearanceTitle">Personaliza Consejo IA</h2><small>Haz que la app se vea y se sienta como tú quieras.</small></div>
+      </div>
+      <button type="button" id="closeAppearance" aria-label="Cerrar personalización">✕</button>
+    </header>
+
+    <div class="appearance-content">
+      <section class="appearance-group">
+        <div class="appearance-label"><div><b>Color de la app</b><small>Elige un color principal para botones, detalles y brillos.</small></div><span class="appearance-value" id="colorValue">Morado</span></div>
+        <div class="appearance-swatches" id="appearanceSwatches">
+          <button type="button" class="appearance-swatch" data-color="#8054f6" style="--swatch:#8054f6" aria-label="Morado"></button>
+          <button type="button" class="appearance-swatch" data-color="#3478f6" style="--swatch:#3478f6" aria-label="Azul"></button>
+          <button type="button" class="appearance-swatch" data-color="#0d9b83" style="--swatch:#0d9b83" aria-label="Verde"></button>
+          <button type="button" class="appearance-swatch" data-color="#e05291" style="--swatch:#e05291" aria-label="Rosa"></button>
+          <button type="button" class="appearance-swatch" data-color="#e27a35" style="--swatch:#e27a35" aria-label="Naranja"></button>
+          <button type="button" class="appearance-swatch" data-color="#64748b" style="--swatch:#64748b" aria-label="Pizarra"></button>
+          <label class="appearance-custom-color" title="Elegir otro color"><input id="customAccent" type="color" value="#8054f6" aria-label="Elegir color personalizado"><span>＋</span></label>
+        </div>
+      </section>
+
+      <section class="appearance-group">
+        <div class="appearance-label"><div><b>Fluidez y animaciones</b><small>Controla qué tan suaves se sienten las transiciones.</small></div><output id="motionValue">75%</output></div>
+        <input id="motionRange" class="appearance-range" aria-label="Fluidez de animaciones" type="range" min="0" max="100" step="5" value="75">
+        <div class="appearance-scale"><span>Instantáneo</span><span>Suave y fluido</span></div>
+      </section>
+
+      <section class="appearance-group">
+        <div class="appearance-label"><div><b>Redondeado de botones</b><small>Desde esquinas rectas hasta botones tipo píldora.</small></div><output id="radiusValue">16 px</output></div>
+        <input id="radiusRange" class="appearance-range" aria-label="Redondeado de botones" type="range" min="0" max="30" step="1" value="16">
+        <div class="appearance-scale"><span>Cuadrado</span><span>Muy redondo</span></div>
+      </section>
+
+      <section class="appearance-group">
+        <div class="appearance-label"><div><b>Transparencia</b><small>Haz que paneles y ventanas de la app dejen ver el fondo.</small></div><output id="transparencyValue">12%</output></div>
+        <input id="transparencyRange" class="appearance-range" aria-label="Transparencia de paneles" type="range" min="0" max="65" step="1" value="12">
+        <div class="appearance-scale"><span>Sólido</span><span>Más transparente</span></div>
+      </section>
+
+      <section class="appearance-preview-wrap">
+        <div class="appearance-label"><div><b>Vista previa</b><small>Los cambios se aplican al instante.</small></div><span class="appearance-live"><i></i> EN VIVO</span></div>
+        <div class="appearance-preview">
+          <div class="preview-top"><span class="preview-dot"></span><b>Consejo IA</b><small>Vista previa</small></div>
+          <div class="preview-bubble">¡Tu espacio ya tiene tu estilo! ✨</div>
+          <div class="preview-actions"><button type="button" class="preview-button">Botón de ejemplo</button><span>Respuesta lista</span></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="appearance-footer">
+      <button type="button" id="resetAppearance" class="appearance-reset">Restablecer</button>
+      <span id="appearanceSaved" role="status">Se guarda automáticamente en este navegador.</span>
+      <button type="button" id="doneAppearance" class="main-btn">Listo</button>
+    </footer>
+  </section>
+</dialog>
+
+
+
+<dialog id="providersDlg" class="providers-dialog">
+  <div class="providers-head">
+    <div class="providers-title"><span class="providers-logo">⌁</span><div><b>Conexiones de IA</b><small>Estado de los proveedores y sus modelos detectados.</small></div></div>
+    <button type="button" id="closeProviders" aria-label="Cerrar conexiones">✕</button>
+  </div>
+  <div class="provider-summary" id="providerSummary"><span class="provider-dot"></span><span>Preparando diagnóstico…</span></div>
+  <div class="provider-list" id="providerList"></div>
+  <div class="provider-explainer">
+    <b>Importante: detectar no es lo mismo que poder responder.</b>
+    <p>La lista de modelos comprueba el catálogo. La prueba real de conversación se confirma al enviar un mensaje. Los errores 401/403 significan que el servicio rechazó la autorización o el acceso; Consejo IA no puede saltarse ese requisito.</p>
+    <p>No pegues claves privadas en un HTML público. Para usar proveedores que exigen claves, lo correcto es conectarlos mediante un servidor seguro.</p>
+  </div>
+  <div class="providers-actions">
+    <span id="providersUpdated">Estado local de esta sesión.</span>
+    <button type="button" class="main-btn" id="refreshProviders">Actualizar conexiones</button>
+  </div>
+</dialog>
+
+<dialog id="promptsDlg" class="utility-dialog">
+  <div class="utility-head"><div><b>Biblioteca de prompts</b><small>Plantillas listas para adaptar a tu tarea.</small></div><button type="button" data-close-dialog="promptsDlg">✕</button></div>
+  <input id="promptSearch" type="search" placeholder="Buscar una plantilla…" aria-label="Buscar plantillas">
+  <div id="promptCards" class="prompt-cards"></div>
+  <div class="utility-foot">Las plantillas se insertan en el cuadro de mensaje. Puedes editarlas antes de enviarlas.</div>
+</dialog>
+<dialog id="notesDlg" class="utility-dialog">
+  <div class="utility-head"><div><b>Notas rápidas</b><small>Apunta ideas, tareas o datos que quieras conservar durante tu trabajo.</small></div><button type="button" data-close-dialog="notesDlg">✕</button></div>
+  <textarea id="notesArea" rows="9" maxlength="20000" placeholder="Escribe tus notas aquí…"></textarea>
+  <div class="utility-foot"><span id="notesStatus">Las notas se guardan con tu perfil.</span><button type="button" class="main-btn" data-close-dialog="notesDlg">Listo</button></div>
+</dialog>
+<dialog id="shortcutsDlg" class="utility-dialog">
+  <div class="utility-head"><div><b>Atajos de teclado</b><small>Accede más rápido a las herramientas.</small></div><button type="button" data-close-dialog="shortcutsDlg">✕</button></div>
+  <div class="shortcut-list">
+    <div><span>Nuevo chat</span><kbd>Ctrl + Shift + N</kbd></div>
+    <div><span>Buscar conversaciones</span><kbd>Ctrl + K</kbd></div>
+    <div><span>Abrir biblioteca de prompts</span><kbd>Ctrl + Shift + P</kbd></div>
+    <div><span>Enviar mensaje</span><kbd>Ctrl + Enter</kbd></div>
+    <div><span>Cerrar panel o menú</span><kbd>Esc</kbd></div>
+  </div>
+  <div class="utility-foot">En Mac, usa ⌘ en lugar de Ctrl.</div>
+</dialog>
+<dialog id="systemDlg" class="utility-dialog">
+  <div class="utility-head"><div><b>Información del sistema</b><small>Diagnóstico local de esta sesión.</small></div><button type="button" data-close-dialog="systemDlg">✕</button></div>
+  <div id="systemReport" class="system-report"></div>
+  <div id="selfTestReport" class="selftest-report" hidden></div>
+  <div class="utility-foot"><button type="button" id="runSelfTest">Ejecutar pruebas</button><button type="button" id="refreshSystem">Actualizar diagnóstico</button><button type="button" class="main-btn" data-close-dialog="systemDlg">Cerrar</button></div>
+</dialog>
+<dialog id="privacyDlg" class="utility-dialog">
+  <div class="utility-head"><div><b>Privacidad y datos</b><small>Qué guarda esta aplicación y dónde.</small></div><button type="button" data-close-dialog="privacyDlg">✕</button></div>
+  <div class="privacy-copy">
+    <p><b>Perfiles locales:</b> los chats de una cuenta se guardan cifrados en este navegador. No se sincronizan automáticamente entre dispositivos.</p>
+    <p><b>Modo invitado:</b> los chats de invitado se mantienen en memoria y pueden perderse al recargar la página.</p>
+    <p><b>Proveedores de IA:</b> cuando envías un mensaje, el contenido se transmite al servicio de IA seleccionado para generar la respuesta.</p>
+    <p><b>Copias de seguridad:</b> los archivos exportados contienen datos legibles. Guárdalos en un lugar privado.</p>
+  </div>
+  <div class="privacy-danger"><b>Zona de limpieza</b><small>Esta acción elimina los chats del perfil actual. No se puede deshacer, salvo que tengas una copia de seguridad.</small><button type="button" id="deleteAllChats" class="danger-btn">Eliminar todos mis chats</button></div>
+  <div class="utility-foot"><button type="button" class="main-btn" data-close-dialog="privacyDlg">Cerrar</button></div>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const SOURCES=[{url:"https://api.kilo.ai/api/gateway",pick:m=>m.id.endsWith(":free")},{url:"https://api.llm7.io/v1",pick:()=>true},{url:"https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",pick:()=>true}];
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{let s="";new Uint8Array(u).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let guest=false,name,key,salt,data,cur=null,ctrl=null,attached="",img="",chain=Promise.resolve(),accountLabel="";
+let ready=Promise.resolve([]);
+let fresh=false,errs=[];
+const cache=new Map();
+const speedStats=new Map();
+let availableModels=[];
+const providerHealth=new Map();
+let selectedEngineId="auto";
+try{selectedEngineId=localStorage.getItem("consejo-selected-engine")||"auto"}catch(e){}
+const el=(t,c,x)=>{const n=document.createElement(t);n.className=c||"";if(x)n.textContent=x;return n};
+const btn=(x,f,c)=>{const b=el("button",c,x);b.type="button";b.onclick=f;return b};
+function log(message){
+  if(!data||typeof data!=="object")return;
+  if(!Array.isArray(data.log))data.log=[];
+  data.log.push({message:String(message||"Actividad").slice(0,180),at:Date.now()});
+  if(data.log.length>500)data.log=data.log.slice(-500);
+}
+
+let iter=600000;
+async function derive(p,s,n=iter){
+  const base=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:s,iterations:n,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+function save(){
+  if(guest)return chain;
+  chain=chain.then(async()=>{
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const d=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(data)));
+    localStorage.setItem(name,JSON.stringify({s:b64(salt),i:b64(iv),d:b64(d),n:iter}));
+  }).then(()=>true).catch(err=>{
+    $("status").textContent="No se pudo guardar en este navegador. Revisa el permiso de almacenamiento.";
+    return false;
+  });
+  return chain;
+}
+function checkLocalCapabilities(){
+  if(!window.crypto?.subtle){
+    throw new Error("Este visor no permite el cifrado seguro. Descarga el archivo y ábrelo en una pestaña normal de Chrome o en un sitio HTTPS.");
+  }
+  try{
+    const k="consejo-check-"+Date.now();
+    localStorage.setItem(k,"ok");
+    const ok=localStorage.getItem(k)==="ok";
+    localStorage.removeItem(k);
+    if(!ok)throw new Error("El navegador no permite guardar datos.");
+  }catch(e){
+    throw new Error("El almacenamiento del navegador está bloqueado. Habilita los datos del sitio o abre Consejo IA en una pestaña normal.");
+  }
+}
+$("login").onsubmit=async e=>{
+  e.preventDefault();
+  try{checkLocalCapabilities()}catch(capabilityError){$("err").textContent=capabilityError.message;return}
+  const lk=name=>{try{return JSON.parse(localStorage.getItem(name+":lock"))||{f:0,u:0}}catch(x){return{f:0,u:0}}};
+  const who="consejo4:"+$("user").value.trim().toLowerCase(),lock=lk(who);
+  if(Date.now()<lock.u){$("err").textContent="Demasiados intentos. Espera 5 minutos.";return}
+  $("err").textContent="Un momento…";
+  try{
+    name="consejo4:"+$("user").value.trim().toLowerCase();
+    const old=JSON.parse(localStorage.getItem(name));
+    if(e.submitter?.value==="up"){
+      if(old)throw"Ese perfil ya existe.";
+      if($("pass").value!==$("pass2").value)throw"Las contraseñas no coinciden.";
+      if(!/(?=.*\p{L})(?=.*\d)/u.test($("pass").value))throw"Usa letras y números en la contraseña.";
+      iter=600000;
+      salt=crypto.getRandomValues(new Uint8Array(16));key=await derive($("pass").value,salt);
+      data={chats:[],custom:""};if(await save()===false)throw new Error("No se pudo guardar la cuenta en este navegador.");
+    }else{
+      if(!old)throw"No existe ese perfil. Usa Crear cuenta.";
+      salt=unb(old.s);iter=old.n||250000;key=await derive($("pass").value,salt,iter);
+      try{data=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(old.i)},key,unb(old.d))))}catch(x){const f=lock.f+1;localStorage.setItem(who+":lock",JSON.stringify(f>=5?{f:0,u:Date.now()+3e5}:{f,u:0}));throw"Contraseña incorrecta."}
+    }
+    data=normalizeAppData(data);
+    if(!data.imported){try{const v=JSON.parse(localStorage.getItem("consejo"))||[];if(Array.isArray(v))data.chats.push(...v);data.imported=v.length>0}catch(x){}}
+    localStorage.removeItem(who+":lock");
+    if(iter<600000){iter=600000;key=await derive($("pass").value,salt)}
+    log("Inicio de sesión");
+    if(await save()===false)throw new Error("No se pudo guardar la sesión. Revisa el almacenamiento del navegador.");
+    if(localStorage.getItem(name)){localStorage.removeItem("orkey");if(data.imported)localStorage.removeItem("consejo")}$("pass").value="";$("err").textContent="";$("auth").hidden=true;$("app").hidden=false;enter();
+  }catch(x){
+    const message=typeof x==="string"?x:(x?.message||"Error desconocido");
+    $("err").textContent=message.includes("OperationError")||message.includes("DataError")
+      ?"No se pudieron descifrar los datos. Comprueba que el usuario y la contraseña sean los del perfil original."
+      :"No se pudo iniciar sesión: "+message;
+  }
+};
+
+
+/*
+ * Inicio con Google (perfil local):
+ * 1) Crea un OAuth Client ID tipo Web en Google Cloud.
+ * 2) Sustituye el texto de GOOGLE_CLIENT_ID por el ID real.
+ * 3) Añade el dominio donde publiques esta app a "Orígenes autorizados".
+ * Sin un backend, Google sirve para identificar la cuenta en este navegador;
+ * la app no puede verificar el token en un servidor ni sincronizar chats.
+ */
+const GOOGLE_CLIENT_ID="TU_CLIENT_ID.apps.googleusercontent.com";
+let googleReady=false;
+function setupGoogleButton(){
+  if(!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.startsWith("TU_CLIENT_ID"))return;
+  if(!window.google?.accounts?.id || googleReady)return;
+  try{
+    google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:googleCredential});
+    $("googleSignIn").textContent="";
+    google.accounts.id.renderButton($("googleSignIn"),{
+      type:"standard",theme:"outline",size:"large",text:"continue_with",
+      shape:"pill",width:340,logo_alignment:"left"
+    });
+    googleReady=true;
+  }catch(e){$("err").textContent="No se pudo preparar Google: "+e.message}
+}
+const googleScript=document.createElement("script");
+googleScript.src="https://accounts.google.com/gsi/client";
+googleScript.async=true;
+googleScript.defer=true;
+googleScript.onload=setupGoogleButton;
+googleScript.onerror=()=>$("err").textContent="No se pudo cargar el acceso de Google. Revisa tu conexión.";
+document.head.append(googleScript);
+
+$("googleLogin").onclick=()=>{
+  if(!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.startsWith("TU_CLIENT_ID")){
+    $("err").textContent="El botón está añadido. Para activarlo falta configurar el ID OAuth de Google en el archivo.";
+    return;
+  }
+  if(!window.google?.accounts?.id){
+    $("err").textContent="Google todavía está cargando. Inténtalo de nuevo en unos segundos.";
+    return;
+  }
+  setupGoogleButton();
+  if(googleReady)$("err").textContent="Usa el botón oficial de Google que aparece aquí arriba.";
+};
+
+async function googleCredential(response){
+  try{
+    checkLocalCapabilities();
+    if(!response?.credential)throw new Error("Google no devolvió una credencial.");
+    const part=response.credential.split(".")[1];
+    if(!part)throw new Error("La respuesta de Google no es válida.");
+    const normalized=part.replace(/-/g,"+").replace(/_/g,"/");
+    const claims=JSON.parse(dec.decode(unb(normalized+"=".repeat((4-normalized.length%4)%4))));
+    if(claims.aud!==GOOGLE_CLIENT_ID || claims.email_verified!==true ||
+       !claims.sub || !claims.exp || claims.exp*1000<Date.now()){
+      throw new Error("No se pudo validar la cuenta para esta app.");
+    }
+
+    name="consejo4:g_"+claims.sub;
+    accountLabel=claims.name||claims.email||"Cuenta de Google";
+    guest=false;
+    const old=JSON.parse(localStorage.getItem(name)||"null");
+    let secret=localStorage.getItem(name+":gsecret");
+    if(old&&!secret)throw new Error("No se encontró la clave local de este perfil. Puede que se hayan borrado los datos del navegador.");
+    if(!secret){
+      secret=b64(rnd(32));
+      localStorage.setItem(name+":gsecret",secret);
+    }
+    salt=old?unb(old.s):rnd(16);
+    iter=old?.n||600000;
+    key=await derive(secret,salt,iter);
+    if(old){
+      try{
+        data=JSON.parse(dec.decode(await crypto.subtle.decrypt(
+          {name:"AES-GCM",iv:unb(old.i)},key,unb(old.d)
+        )));
+      }catch(e){throw new Error("No se pudieron abrir los chats locales de esta cuenta.");}
+    }else{
+      data={chats:[],custom:""};
+      await save();
+    }
+    log("Inicio de sesión con Google");
+    $("err").textContent="";
+    $("auth").hidden=true;
+    $("app").hidden=false;
+    enter();
+  }catch(e){
+    $("err").textContent=e.message||"No se pudo iniciar sesión con Google.";
+  }
+};
+
+function format(text){
+  const box=el("div","ai");
+  text=typeof text==="string"?text:String(text??"");
+  text.split("```").forEach((part,i)=>{
+    if(i%2){
+      const code=part.replace(/^[\w+-]*\n/,"");
+      box.append(el("div","code",code),btn("Copiar código",async()=>{
+        try{await navigator.clipboard.writeText(code);$("status").textContent="Código copiado."}
+        catch(e){$("status").textContent="El navegador bloqueó el portapapeles."}
+      },"tools"));
+    }else{
+      const s=el("span");
+      s.innerHTML=part.replace(/&/g,"&amp;").replace(/</g,"&lt;")
+        .replace(/^#{1,4} (.*)$/gm,"<h3>$1</h3>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")
+        .replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/^[*-] /gm,"• ");
+      box.append(s);
+    }
+  });
+  return box;
+}
+function render(){
+  extra.textContent=data.css||"";
+  const f=$("search").value.toLowerCase();
+  $("list").textContent="";
+  if(!data.chats.length)$("list").append(el("p","","Tus chats aparecerán aquí"));
+  let group="";
+  for(const c of data.chats){
+    if(!c||!Array.isArray(c.msgs))continue;
+    const searchable=(String(c.title||"")+" "+c.msgs.map(m=>String(m?.content||"")).join(" ")).toLowerCase();
+    if(f&&!searchable.includes(f))continue;
+    const g=c.t&&new Date(c.t).toDateString()===new Date().toDateString()?"Hoy":"Anteriores";
+    if(g!==group)$("list").append(el("p","",group=g));
+    const row=el("div","row"+(c===cur?" on":""));
+    row.append(btn(c.title||"Conversación",()=>{cur=c;$("nav").classList.remove("open");render()}),
+      btn("✎",()=>{const input=el("input");input.value=c.title||"";row.replaceChildren(input);input.focus();input.onblur=()=>{c.title=input.value.trim()||"Conversación";save();render()};input.onkeydown=e=>e.key==="Enter"&&input.blur()}),
+      btn("✕",e=>{const b=e.target;if(ctrl)return;if(!b.dataset.c){b.dataset.c=1;b.textContent="¿Borrar?";return}data.chats=data.chats.filter(x=>x!==c);if(cur===c)cur=null;save();render()}));
+    row.children[1].innerHTML=ico("edit");row.children[2].innerHTML=ico("trash");row.children[1].title="Renombrar";row.children[2].title="Borrar";
+    $("list").append(row);
+  }
+  const box=$("msgs");box.textContent="";
+  if(!cur){
+    const hi=el("div","hi");
+    hi.innerHTML='<svg class="logo big" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5"/><circle cx="8.5" cy="14.5" r="5"/><circle cx="15.5" cy="14.5" r="5"/></svg>';
+    hi.append(el("h2","","¿En qué puedo ayudarte hoy?"));
+    hi.append(el("p","welcome-sub","Elige un modo de trabajo y convierte tus preguntas en resultados. Investiga, aprende, crea, programa o planea."));
+    const cards=el("div","cards");
+    const prompts=[
+      ["spark","Ideas creativas","Encuentra ideas nuevas para tu próximo proyecto","Dame 10 ideas creativas para un proyecto"],
+      ["edit","Escribir y mejorar","Crea textos, guiones y descripciones","Escribe un guion de 40 segundos para un Short"],
+      ["code","Programar","Explora código y resuelve errores","Ayúdame a resolver un error de código"],
+      ["book","Aprender algo","Entiende temas difíciles paso a paso","Explícame un tema difícil de forma sencilla"]
+    ];
+    for(const [symbol,title,desc,prompt] of prompts){
+      const c=btn("",()=>{$("q").value=prompt;$("q").focus()});
+      c.className="suggestion-card";
+      const mark=el("span","suggestion-icon");mark.innerHTML=ico(symbol);
+      const copy=el("span","suggestion-copy");copy.append(el("strong","",title),el("small","",desc));
+      c.append(mark,copy);cards.append(c);
+    }
+    hi.append(cards);box.append(hi);return;
+  }
+  cur.msgs.forEach((m,i)=>{
+    if(m.role==="user"){
+      const d=el("div","me",m.show||m.content);
+      if(m.img){const image=el("img");image.src=m.img;image.alt="Imagen adjunta";d.prepend(image)}
+      box.append(d);
+      if(m.delivery==="pending"){
+        const state=el("div","message-state pending");
+        state.append(el("span","state-indicator",""),el("span","","Consejo IA está preparando una respuesta…"));
+        box.append(state);
+      }else if(m.delivery==="failed"){
+        const failure=el("div","message-failure");
+        failure.append(el("span","failure-icon","!"),el("div","failure-copy",m.error||"No se pudo obtener una respuesta."));
+        if(!ctrl)failure.append(btn("Reintentar",()=>retryMessage(cur,m),"retry-message"));
+        box.append(failure);
+      }
+      return;
+    }
+    box.append(format(m.content));
+    const tools=el("div","tools");
+    tools.append(btn("Copiar",async e=>{
+      try{await navigator.clipboard.writeText(m.content);e.target.textContent="Copiado"}
+      catch(error){$("status").textContent="El navegador bloqueó el portapapeles."}
+    }));
+    if(i===cur.msgs.length-1){
+      tools.append(btn("Regenerar",()=>{
+        if(ctrl)return;
+        const lastUser=[...cur.msgs].slice(0,i).reverse().find(x=>x.role==="user");
+        cur.msgs.splice(i,1);
+        if(lastUser){lastUser.delivery="pending";lastUser.error="";fresh=true;reply(cur,lastUser)}
+      }));
+    }
+    box.append(tools);
+  });
+  $("chat").scrollTop=$("chat").scrollHeight;
+}
+function retryMessage(chat,message){
+  if(ctrl||!chat||!message||message.role!=="user")return;
+  // A manual retry re-checks providers that were paused after an authorization/limit response.
+  for(const model of availableModels)if(model.until>Date.now())model.until=0;
+  message.delivery="pending";message.error="";
+  fresh=true;save();reply(chat,message);
+}
+
+function modelBrand(id){
+  const x=id.toLowerCase();
+  if(/claude|anthropic/.test(x))return {name:"Claude",mark:"✳",bg:"linear-gradient(145deg,#d97757,#9d432e)"};
+  if(/gemini|gemma/.test(x))return {name:"Google",mark:"✦",bg:"linear-gradient(145deg,#4285f4,#9b72cb)"};
+  if(/gpt|openai|o[134]-/.test(x))return {name:"OpenAI",mark:"◎",bg:"linear-gradient(145deg,#10a37f,#08785f)"};
+  if(/deepseek/.test(x))return {name:"DeepSeek",mark:"◈",bg:"linear-gradient(145deg,#2563eb,#0f3c9e)"};
+  if(/llama|meta/.test(x))return {name:"Meta",mark:"∞",bg:"linear-gradient(145deg,#1677ff,#6c63ff)"};
+  if(/qwen/.test(x))return {name:"Qwen",mark:"Q",bg:"linear-gradient(145deg,#6155d9,#a855f7)"};
+  if(/mistral|mixtral/.test(x))return {name:"Mistral",mark:"M",bg:"linear-gradient(145deg,#f97316,#c2410c)"};
+  if(/phi/.test(x))return {name:"Phi",mark:"Φ",bg:"linear-gradient(145deg,#0e7490,#155e75)"};
+  if(/kimi|moonshot/.test(x))return {name:"Kimi",mark:"☾",bg:"linear-gradient(145deg,#334155,#0f172a)"};
+  if(/glm|zhipu/.test(x))return {name:"GLM",mark:"Z",bg:"linear-gradient(145deg,#7c3aed,#4c1d95)"};
+  return {name:"Modelo IA",mark:"✦",bg:"linear-gradient(145deg,#6d3fe0,#9a55e8)"};
+}
+function avatarData(meta){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d3fe0"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><rect width="96" height="96" rx="28" fill="url(#g)"/><text x="48" y="64" font-size="52" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="white">${meta.mark}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+function drawModelCards(){
+  const box=$("modelCards");box.textContent="";
+  const profiles=[
+    {id:"bleck1",name:"BLECK 1",sub:"Programación · código · depuración · análisis técnico",icon:"⌘",tag:"TÉCNICO"},
+    {id:"shot1",name:"SHOT 1",sub:"Asistente general · aprendizaje · creatividad",icon:"✦",tag:"GENERAL"},
+    {id:"pixel",name:"PIXEL",sub:"Diseño · ideas visuales · guiones · contenido",icon:"▧",tag:"CREATIVO"},
+    {id:"orbit",name:"ORBIT",sub:"Investigación · estrategia · análisis de proyectos",icon:"◉",tag:"ESTRATEGIA"},
+    {id:"brujula",name:"BRÚJULA",sub:"Convierte objetivos en pasos y decisiones",icon:"🧭",tag:"ACCIÓN"}
+  ];
+  profiles.forEach(p=>{
+    const b=btn("",()=>{
+      $("model").value=p.id;
+      syncAssistantButton();
+      drawModelCards();
+      $("status").textContent=p.name+" activado";
+    },"profile-card"+($("model").value===p.id?" selected":""));
+    b.type="button";
+    b.append(el("span","profile-icon",p.icon));
+    const info=el("span");info.append(el("b","",p.name),el("small","",p.sub));
+    info.append(el("small","profile-tag",p.tag));
+    b.append(info);box.append(b);
+  });
+
+  const list=$("engineCards");
+  if(!list)return;
+  list.textContent="";
+  const query=($("modelSearch")?.value||"").trim().toLowerCase();
+  const auto=btn("",()=>{
+    selectedEngineId="auto";
+    try{localStorage.setItem("consejo-selected-engine","auto")}catch(e){}
+    drawModelCards();$("status").textContent="Motor automático: se priorizará el más rápido";
+  },"engine-card engine-auto"+(selectedEngineId==="auto"?" selected":""));
+  const autoMark=el("span","engine-avatar","✦");
+  const autoInfo=el("span","engine-copy");
+  autoInfo.append(el("b","","Automático · más rápido"),el("small","","Elige el motor disponible con mejor tiempo de respuesta y usa alternativas si falla."));
+  auto.append(autoMark,autoInfo,el("span","engine-check",selectedEngineId==="auto"?"✓":""));
+  list.append(auto);
+
+  const filtered=availableModels.filter(m=>{
+    const hay=(m.id+" "+m.provider+" "+modelBrand(m.id).name).toLowerCase();
+    return !query||hay.includes(query);
+  });
+  if(!filtered.length){
+    const empty=el("div","engine-empty",availableModels.length?"No hay motores que coincidan con esa búsqueda.":"Buscando modelos publicados por los servicios conectados…");
+    list.append(empty);
+  }
+  filtered.forEach(m=>{
+    const meta=modelBrand(m.id);
+    const b=btn("",()=>{
+      selectedEngineId=m.id;
+      try{localStorage.setItem("consejo-selected-engine",m.id)}catch(e){}
+      drawModelCards();
+      $("status").textContent="Motor seleccionado: "+m.id;
+    },"engine-card"+(selectedEngineId===m.id?" selected":""));
+    const avatar=el("span","engine-avatar",meta.mark);
+    avatar.style.background=meta.bg;
+    const info=el("span","engine-copy");
+    const readable=m.id.replace(/[/:]/g," · ").replace(/[-_]/g," ");
+    info.append(el("b","",readable),el("small","",m.provider+(m.id.endsWith(":free")?" · etiqueta :free":" · modelo listado")));
+    b.append(avatar,info,el("span","engine-check",selectedEngineId===m.id?"✓":""));
+    list.append(b);
+  });
+  const counter=$("engineCount");
+  if(counter)counter.textContent=availableModels.length+" motores";
+}
+function paintDiscovered(all){
+  availableModels=Array.isArray(all)?all:[];
+  // If a previously selected model is no longer published, fall back safely to automatic.
+  if(selectedEngineId!=="auto"&&!availableModels.some(m=>m.id===selectedEngineId)){
+    selectedEngineId="auto";
+    try{localStorage.setItem("consejo-selected-engine","auto")}catch(e){}
+  }
+  drawModelCards();
+  $("status").textContent=availableModels.length?availableModels.length+" modelos detectados · conexión por probar":"No se detectaron motores. Puedes reconectar desde el menú.";
+}
+async function refreshModels(){
+  const freshModels=(await Promise.all(SOURCES.map(async source=>{
+    try{
+      const r=await fetch(source.url+"/models",{signal:AbortSignal.timeout(5000),cache:"no-store"});
+      if(!r.ok){
+        const previous=providerHealth.get(source.url)||{};
+        const issue={...previous,catalogState:r.status===401||r.status===403?"auth":"error",catalogStatus:r.status,catalogCheckedAt:Date.now(),catalogDetail:"El catálogo devolvió HTTP "+r.status};
+        providerHealth.set(source.url,issue);
+        throw new Error("HTTP "+r.status);
+      }
+      const d=await r.json();
+      const rows=(Array.isArray(d)?d:d.data||[]);
+      const previous=providerHealth.get(source.url)||{};
+      providerHealth.set(source.url,{...previous,catalogState:"ok",catalogStatus:r.status,catalogCount:rows.length,catalogCheckedAt:Date.now(),catalogDetail:"El catálogo se pudo consultar."});
+      return rows.filter(m=>m?.id&&source.pick(m)&&!/guard|safety|embed|rerank|moderation|image-generation|text-to-speech|whisper/i.test(m.id))
+        .map(m=>({
+          url:source.url,id:m.id,until:0,
+          provider:source.url.includes("kilo")?"Kilo":source.url.includes("llm7")?"LLM7":"Kepler",
+          vision:!!m.architecture?.input_modalities?.includes("image")||/vl|vision|llava|gemma-?[34]/i.test(m.id)
+        }));
+    }catch(e){
+      const previous=providerHealth.get(source.url)||{};
+      const match=String(e?.message||"").match(/HTTP (\d{3})/);
+      const status=match?Number(match[1]):0;
+      providerHealth.set(source.url,{
+        ...previous,
+        catalogState:status===401||status===403?"auth":"error",
+        catalogStatus:status||null,
+        catalogCheckedAt:Date.now(),
+        catalogDetail:e?.message||"No se pudo consultar el catálogo."
+      });
+      return[];
+    }
+  }))).flat();
+
+  // Deduplicate by provider + model ID and sort for a tidy picker.
+  const unique=[...new Map(freshModels.map(m=>[m.url+"|"+m.id,m])).values()];
+  unique.sort((a,b)=>{
+    const brandA=modelBrand(a.id).name,brandB=modelBrand(b.id).name;
+    return brandA.localeCompare(brandB)||a.id.localeCompare(b.id);
+  });
+  if(unique.length){
+    availableModels=unique;
+    try{localStorage.setItem("consejoModelCache",JSON.stringify(unique))}catch(e){}
+    paintDiscovered(unique);
+    return unique;
+  }
+  return [];
+}
+async function reconnectAI(){
+  const button=$("reconnectAI");
+  if(button)button.disabled=true;
+  $("status").textContent="Actualizando motores de IA…";
+  try{
+    const fresh=await refreshModels();
+    if(fresh.length){
+      ready=Promise.resolve(fresh);
+      $("status").textContent=fresh.length+" motores disponibles.";
+      return fresh;
+    }
+    if(availableModels.length){
+      $("status").textContent="No se pudo actualizar el catálogo. Se conserva la lista guardada; algunos motores podrían no responder.";
+      ready=Promise.resolve(availableModels);
+      return availableModels;
+    }
+    ready=Promise.resolve([]);
+    paintDiscovered([]);
+    $("status").textContent="No se encontraron motores. Revisa tu conexión o inténtalo más tarde.";
+    return [];
+  }catch(error){
+    $("status").textContent="No se pudo actualizar: "+(error?.message||"error de conexión");
+    return availableModels;
+  }finally{if(button)button.disabled=false}
+}
+async function discover(){
+  let cached=[];
+  try{
+    cached=JSON.parse(localStorage.getItem("consejoModelCache")||"[]")
+      .filter(m=>m&&m.id&&m.url&&m.provider).map(m=>({...m,until:0}));
+  }catch(e){}
+  if(cached.length){
+    paintDiscovered(cached);
+    refreshModels().then(models=>{if(!models.length)$("status").textContent="Catálogo guardado · conexión limitada"});
+    return cached;
+  }
+  const models=await refreshModels();
+  if(models.length)return models;
+  paintDiscovered([]);
+  return [];
+}
+async function ask(m,messages,signal){
+  if(m.until>Date.now())throw new Error("Este modelo está temporalmente en pausa.");
+  data.uses=[...(data.uses||[]).filter(t=>t>Date.now()-36e5),Date.now()];
+  const provider=m.provider||new URL(m.url).hostname;
+  let response;
+  try{
+    response=await fetch(m.url+"/chat/completions",{
+      method:"POST",signal:AbortSignal.any([signal,AbortSignal.timeout(15000)]),
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:m.id,messages})
+    });
+  }catch(error){
+    const previous=providerHealth.get(m.url)||{};
+    providerHealth.set(m.url,{...previous,chatState:"network-error",chatCheckedAt:Date.now(),chatDetail:error?.message||"No se pudo conectar."});
+    const wrapped=new Error(/AbortError|TimeoutError/i.test(error?.name||"")?"El proveedor tardó demasiado en responder.": "No se pudo conectar con "+provider+". Puede ser un problema de red o permisos del servicio.");
+    wrapped.provider=provider;wrapped.url=m.url;wrapped.cause=error;throw wrapped;
+  }
+  if(!response.ok){
+    const status=response.status;
+    let detail="";
+    try{detail=(await response.text()).slice(0,280)}catch(e){}
+    if(status===401||status===403){
+      const previous=providerHealth.get(m.url)||{};
+      providerHealth.set(m.url,{...previous,chatState:"auth",chatStatus:status,chatCheckedAt:Date.now(),chatDetail:"El proveedor rechazó la solicitud. Puede requerir autorización o no permitir este acceso."});
+      // Stop trying every model from the same rejected endpoint in this session.
+      for(const model of availableModels)if(model.url===m.url)model.until=Date.now()+30*60*1000;
+    }else if(status===402||status===429){
+      const previous=providerHealth.get(m.url)||{};
+      providerHealth.set(m.url,{...previous,chatState:"limited",chatStatus:status,chatCheckedAt:Date.now(),chatDetail:"Límite o cuota del proveedor."});
+      m.until=Date.now()+15*60*1000;
+    }else if(status>=500){
+      const previous=providerHealth.get(m.url)||{};
+      providerHealth.set(m.url,{...previous,chatState:"server-error",chatStatus:status,chatCheckedAt:Date.now(),chatDetail:"Error temporal del proveedor."});
+      m.until=Date.now()+2*60*1000;
+    }else{
+      const previous=providerHealth.get(m.url)||{};
+      providerHealth.set(m.url,{...previous,chatState:"request-error",chatStatus:status,chatCheckedAt:Date.now(),chatDetail:"HTTP "+status});
+    }
+    const err=new Error("HTTP "+status+(detail?" · "+detail.replace(/\s+/g," ").slice(0,170):""));
+    err.status=status;err.provider=provider;err.url=m.url;throw err;
+  }
+  const payload=await response.json();
+  const content=payload?.choices?.[0]?.message?.content;
+  let text="";
+  if(typeof content==="string")text=content.trim();
+  else if(Array.isArray(content))text=content.map(part=>typeof part==="string"?part:part?.text||"").filter(Boolean).join("\n").trim();
+  if(!text)throw new Error("El servicio respondió, pero no devolvió texto compatible.");
+  const previous=providerHealth.get(m.url)||{};
+  providerHealth.set(m.url,{...previous,chatState:"ok",chatStatus:response.status,chatCheckedAt:Date.now(),chatDetail:"Respondió correctamente en esta sesión."});
+  return text;
+}
+function orb(n){const o=el("div");o.id="orb";o.setAttribute("aria-hidden","true");o.append(el("b"));
+  for(let k=0;k<n;k++){const d=el("i");d.style.transform="rotate("+k*360/n+"deg) translate(105px)";o.append(d)}return o}
+async function gather(team,history,signal,grace,onOne){
+  const distinct=[...new Map(team.map(m=>[m.url,m])).values()];
+  const stop=new AbortController();
+  const both=AbortSignal.any([signal,stop.signal]);
+  const good=[];
+  let timer=null;
+  if(!distinct.length)return good;
+  await new Promise(done=>{
+    let left=distinct.length,finished=false;
+    const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);stop.abort();done()};
+    signal.addEventListener("abort",finish,{once:true});
+    distinct.forEach((model,index)=>{
+      const started=performance.now();
+      ask(model,history,both).then(text=>{
+        const elapsed=performance.now()-started,old=speedStats.get(model.id);
+        speedStats.set(model.id,old==null?elapsed:old*.65+elapsed*.35);
+        good.push({m:model,id:model.id,t:text});
+        onOne(index,true);
+        if(timer===null)timer=setTimeout(finish,grace);
+      }).catch(error=>{
+        if(!both.aborted){
+          errs.push(error?.status?("HTTP "+error.status):error?.message||"Error de conexión");
+          onOne(index,false);
+        }
+      }).finally(()=>{left--;if(!left)finish()});
+    });
+  });
+  if(!signal.aborted)stop.abort();
+  return good.sort((a,b)=>(speedStats.get(a.id)||1e9)-(speedStats.get(b.id)||1e9));
+}
+
+const WORK_MODES={
+  auto:"MODO ADAPTABLE: identifica la intención y elige por tu cuenta el formato y método más útiles. Si falta un dato esencial, pregunta solo una cosa.",
+  research:"MODO INVESTIGADOR: separa hechos, hipótesis y dudas; organiza la respuesta por hallazgos, contexto y conclusión. No inventes fuentes ni afirmes haber navegado. Si no tienes acceso a búsqueda en vivo, dilo claramente y explica qué habría que verificar.",
+  tutor:"MODO TUTOR: enseña de forma progresiva, con ejemplos pequeños y comprobaciones de comprensión. No des solo el resultado cuando aprender el procedimiento sea lo importante. Ajusta la dificultad al nivel que indique la persona.",
+  creator:"MODO CREADOR: convierte la petición en una pieza lista para producir. Cuida gancho, ritmo, claridad, emoción y cierre. Para vídeos, entrega escenas, narración, texto en pantalla y sugerencias de sonido solo cuando aporten valor.",
+  developer:"MODO ARQUITECTO DE CÓDIGO: analiza requisitos, dependencias, arquitectura, seguridad, errores y pruebas. Da código ejecutable y señala exactamente dónde integrarlo. No inventes APIs ni afirmes haber probado código que no ejecutaste.",
+  analyst:"MODO ANALISTA: descompón el problema, compara alternativas con criterios explícitos, detecta sesgos y termina con una conclusión razonada. Distingue datos de estimaciones.",
+  planner:"MODO DIRECTOR DE PROYECTOS: transforma objetivos en fases, tareas, prioridades, responsables sugeridos, riesgos y criterios de finalización. Divide el trabajo en pasos realistas y señala dependencias.",
+  writer:"MODO ESCRITOR: produce textos naturales, coherentes y adaptados al público y tono solicitado. Evita relleno, frases genéricas y repeticiones. Entrega una versión pulida lista para usar.",
+  translator:"MODO TRADUCTOR: conserva significado, intención, registro y naturalidad cultural. No traduzcas literalmente modismos si existe una expresión equivalente. Si hay ambigüedad importante, indícala brevemente.",
+  debate:"MODO DEBATE: presenta el argumento más sólido a favor, el más sólido en contra, los puntos compartidos y una síntesis. No fabriques una falsa equivalencia cuando la evidencia favorezca claramente una postura.",
+  auditor:"MODO AUDITOR: revisa la respuesta o plan buscando errores, contradicciones, omisiones, riesgos y afirmaciones no verificadas. Clasifica hallazgos por gravedad y propone correcciones concretas.",
+  ideas:"MODO LABORATORIO: genera enfoques realmente distintos, no variaciones cosméticas. Valora originalidad, viabilidad y esfuerzo; combina las mejores ideas y recomienda un experimento pequeño para validarlas.",
+  simplify:"MODO EXPLICACIÓN CLARA: usa palabras sencillas, analogías concretas y pasos cortos sin perder exactitud. Define los términos técnicos antes de usarlos.",
+  brujula:"MODO BRÚJULA — función distintiva de Consejo IA: convierte una idea confusa en dirección y movimiento. Primero identifica el objetivo real; después entrega (1) destino, (2) primer paso de menos de 15 minutos, (3) obstáculos previsibles, (4) señal observable de progreso y (5) siguiente decisión. Si falta un dato que cambie el plan, haz una sola pregunta breve. No sermonees ni inventes motivación."
+};
+
+async function reply(chat,targetMessage){
+  if(ctrl||!chat)return;
+  if(!targetMessage){
+    targetMessage=[...chat.msgs].reverse().find(m=>m.role==="user"&&m.delivery!=="complete");
+  }
+  if(!targetMessage||targetMessage.role!=="user"){
+    $("status").textContent="No encuentro un mensaje pendiente para responder.";
+    return;
+  }
+  targetMessage.delivery="pending";targetMessage.error="";
+  ctrl=new AbortController();
+  const{signal}=ctrl;
+  only("send","stop","Detener");render();
+  try{
+    let all=await ready;
+    if(!all.length){ready=reconnectAI();all=await ready}
+    if(!all.length)throw new Error("No se detectaron motores. Abre Conexiones de IA para revisar el acceso a los proveedores.");
+    const profile=$("model").value||"shot1";
+    const deep=+$("mode").value;
+    const PROFILE_PROMPTS={
+      bleck1:" Eres BLECK 1, especialista en programación, arquitectura de software, depuración y seguridad. Entrega código útil, explica dónde colocarlo y no inventes APIs.",
+      shot1:" Eres SHOT 1, asistente general para aprender, razonar, escribir, resolver problemas y crear. Sé preciso, claro y adaptable.",
+      pixel:" Eres PIXEL, director creativo digital. Ayuda con diseño, identidad visual, guiones, contenido y experiencias. Da conceptos originales y especificaciones prácticas; no afirmes haber generado archivos o imágenes si no lo hiciste.",
+      orbit:" Eres ORBIT, analista e investigador estratégico. Separa hechos, hipótesis y recomendaciones; compara opciones y declara qué datos faltan. No inventes fuentes ni navegación.",
+      brujula:" Eres BRÚJULA, un copiloto de ejecución. Convierte ideas en objetivos, primer paso, obstáculos, señal de progreso y siguiente decisión. Prioriza acciones concretas y realistas."
+    };
+    const rolePrompt=PROFILE_PROMPTS[profile]||PROFILE_PROMPTS.shot1;
+    const thinkingPrompt=deep===1?" Responde con rapidez y ve directo al punto."
+      :deep===14?" Dedica más análisis a la tarea, revisa posibles errores y ofrece una respuesta completa y bien estructurada."
+      :" Razona cuidadosamente antes de responder y entrega una respuesta clara, útil y equilibrada.";
+    const workMode=$("workMode")?.value||"auto";
+    const workPrompt=WORK_MODES[workMode]||WORK_MODES.auto;
+    const targetIndex=chat.msgs.indexOf(targetMessage);
+    if(targetIndex<0)throw new Error("El mensaje que intentas reintentar ya no existe.");
+    const previous=chat.msgs.slice(0,targetIndex)
+      .filter(m=>m.role==="assistant"||(m.role==="user"&&(!m.delivery||m.delivery==="complete")))
+      .slice(-10);
+    const contextMessages=[...previous,targetMessage].map(m=>({
+      role:m.role,
+      content:m.img?[{type:"text",text:m.content||"Analiza la imagen adjunta."},{type:"image_url",image_url:{url:m.img}}]:(m.content||"")
+    }));
+    const history=[{role:"system",content:"Responde en español, claro y útil."+rolePrompt+thinkingPrompt+" "+workPrompt+" No digas cuántos modelos o proveedores participaron ni menciones nombres técnicos de proveedores. Entrega una sola respuesta final. "+data.custom},...contextMessages];
+    errs=[];
+    let team=[...all].filter(m=>!(m.until>Date.now()));
+    if(selectedEngineId!=="auto"){
+      const selected=team.find(m=>m.id===selectedEngineId);
+      team=selected?[selected]:[];
+      if(!team.length)throw new Error("El motor seleccionado ya no aparece en el catálogo. Selecciona Automático o actualiza los motores.");
+    }else{
+      const quickRank=id=>/flash|haiku|mini|small|fast|instant|turbo|lite/i.test(id)?0:/8b|7b|3b|4b/i.test(id)?1:/70b|72b|large|opus|sonnet|r1/i.test(id)?3:2;
+      team.sort((a,b)=>{
+        const sa=speedStats.get(a.id),sb=speedStats.get(b.id);
+        if(sa!=null&&sb!=null)return sa-sb;
+        if(sa!=null)return -1;if(sb!=null)return 1;
+        return quickRank(a.id)-quickRank(b.id);
+      });
+    }
+    if(profile==="bleck1"&&selectedEngineId==="auto"){
+      const code=team.filter(m=>/code|coder|codestral|deepseek|qwen|starcoder|devstral|program|glm-4/i.test(m.id));
+      if(code.length)team=code;
+    }
+    if(contextMessages.some(m=>Array.isArray(m.content)&&m.content.some(part=>part.type==="image_url"))){
+      team=team.filter(m=>m.vision);
+      if(!team.length)throw new Error("No hay un motor con capacidad de analizar imágenes en los proveedores detectados.");
+    }
+    if(!team.length)throw new Error("No hay motores disponibles para esta solicitud.");
+    const ck=JSON.stringify([profile,selectedEngineId,deep,history]);
+    const hit=!fresh&&cache.get(ck);fresh=false;
+    $("status").textContent=deep===1?"Buscando la respuesta más rápida…":deep===3?"Preparando una respuesta equilibrada…":"Comparando respuestas para mayor precisión…";
+    let out="",usedModel=null;
+    if(hit){out=hit.t;usedModel=hit.model||null}
+    else if(deep===1){
+      const candidates=selectedEngineId==="auto"?[...new Map(team.map(m=>[m.url,m])).values()].slice(0,4):team;
+      let lastError=null;const blockedProviders=new Set();
+      for(const model of candidates){
+        if(blockedProviders.has(model.url))continue;
+        const started=performance.now();
+        try{
+          out=await ask(model,history,signal);usedModel=model;
+          const elapsed=performance.now()-started,old=speedStats.get(model.id);
+          speedStats.set(model.id,old==null?elapsed:old*.65+elapsed*.35);
+          break;
+        }catch(error){
+          lastError=error;
+          if(error.status===401||error.status===403)blockedProviders.add(model.url);
+          if(signal.aborted)throw error;
+        }
+      }
+      if(!out)throw lastError||new Error("Ningún proveedor pudo responder.");
+    }else{
+      const candidates=selectedEngineId==="auto"?[...new Map(team.map(m=>[m.url,m])).values()].slice(0,deep===3?2:4):team;
+      const drafts=await gather(candidates,history,signal,deep===3?220:900,()=>{});
+      if(signal.aborted)throw new Error("Generación detenida.");
+      if(!drafts.length)throw new Error("Ningún proveedor aceptó la solicitud. Abre Conexiones de IA para ver el diagnóstico.");
+      out=drafts[0].t;usedModel=drafts[0].m;
+      if(deep===14&&drafts.length>1){
+        $("status").textContent="Revisando y unificando respuestas…";
+        const judge=[...history,{role:"user",content:"Combina y revisa estas propuestas para dar UNA sola respuesta final. Corrige errores, conserva los datos útiles y no menciones que recibiste varias propuestas:\n\n"+drafts.map(g=>g.t.slice(0,3000)).join("\n\n---\n\n")}];
+        for(const draft of drafts.slice(0,3)){
+          try{out=await ask(draft.m,judge,signal);usedModel=draft.m;break}catch(error){if(signal.aborted)throw error}
+        }
+      }
+    }
+    if(signal.aborted)throw new Error("Generación detenida.");
+    targetMessage.delivery="complete";targetMessage.error="";
+    // Do not append duplicate assistant responses if a retry was clicked twice.
+    const currentIndex=chat.msgs.indexOf(targetMessage);
+    if(currentIndex>=0&&chat.msgs[currentIndex+1]?.role==="assistant")chat.msgs.splice(currentIndex+1);
+    chat.msgs.push({role:"assistant",content:out,engine:usedModel?.id||"cache"});
+    log(profile.toUpperCase()+" respondió");
+    $("status").textContent="Listo";
+  }catch(error){
+    let message=error?.message||"Ocurrió un error inesperado.";
+    if(signal.aborted)message="Generación detenida. Puedes reintentar la misma pregunta.";
+    else if(error.status===401||error.status===403)message=(error.provider||"El proveedor")+" rechazó la autorización (HTTP "+error.status+"). Este servicio puede exigir una clave o restringir el acceso. Prueba otro motor o configura una conexión segura.";
+    else if(error.status===402||error.status===429)message=(error.provider||"El proveedor")+" alcanzó un límite de uso. Prueba otro proveedor o inténtalo más tarde.";
+    else if(error.status===404)message="El modelo solicitado no existe en ese proveedor o cambió su dirección. Actualiza el catálogo.";
+    else if(/Failed to fetch|NetworkError|Load failed|sin conexión/i.test(message))message="No se pudo conectar con el proveedor. Puede ser un problema de red, CORS o disponibilidad.";
+    else if(error.status>=500)message="El proveedor tiene un problema temporal (HTTP "+error.status+"). Prueba otro motor.";
+    else if(/TimeoutError|timed out|aborted/i.test(message))message="El proveedor tardó demasiado en responder. Prueba el modo Rápido u otro motor.";
+    targetMessage.delivery="failed";targetMessage.error=message;
+    $("status").textContent=message;log("Error de respuesta: "+message);
+  }
+  ctrl=null;only("send","up","Enviar");await save();render();
+}
+const say=t=>{$("q").value+=($("q").value?" ":"")+t.trim()};
+const micUI=on=>{$("mic").classList.toggle("on",on);only("mic",on?"stop":"mic",on?"Parar":"Hablar")};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+if(!SR)$("mic").hidden=true;
+$("mic").onclick=()=>{
+  if(rec){rec.stop();return}
+  rec=new SR();rec.lang="es-MX";rec.continuous=true;
+  rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)say(e.results[i][0].transcript)};
+  rec.onerror=()=>$("status").textContent="No se pudo usar el micrófono";
+  rec.onend=()=>{rec=null;micUI(false)};
+  rec.start();micUI(true);
+};
+const P={spark:'<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',book:'<path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2zM12 7v13"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',clip:'<path d="M21 11l-9 9a6 6 0 01-8-8l9-9a4 4 0 016 6l-9 9a2 2 0 01-3-3l8-8"/>',photo:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',stop:'<rect x="7" y="7" width="10" height="10" rx="2"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',gear:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',moon:'<path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/>',out:'<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>',
+'book-open':'<path d="M2.5 5.5c3.5-1.5 6.8-.8 9.5 1.5v14c-2.7-2.3-6-3-9.5-1.5zM21.5 5.5C18 4 14.7 4.7 12 7v14c2.7-2.3 6-3 9.5-1.5z"/>',
+'notebook-pen':'<path d="M4 4h11M4 8h8M4 12h6M4 16h6M3 2h12v20H3zM16 16l4-4 2 2-4 4-3 1z"/>',
+'focus':'<path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M21 16v3a2 2 0 01-2 2h-3M3 16v3a2 2 0 002 2h3"/>',
+'keyboard':'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 12h1m3 0h1m3 0h1m3 0h1M8 15h8"/>',
+'info':'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+'refresh-cw':'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0112-2L20 12M4 12l2.4 5a7 7 0 0012-2"/>',
+'flask-conical':'<path d="M9 3h6M10 3v6l-5.5 9.2A2 2 0 006.2 21h11.6a2 2 0 001.7-2.8L14 9V3"/><path d="M8 15h8"/>',
+'shield-check':'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="M8.5 12l2.2 2.2 4.8-5"/>',
+'download':'<path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/>',
+ 'users':'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>',
+'palette':'<path d="M12 3a9 9 0 000 18h1.5a2.5 2.5 0 001.8-4.2 1.5 1.5 0 011.1-2.5H19a2 2 0 002-2A9 9 0 0012 3z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="15" cy="8.5" r="1"/>'};
+const ico=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(P[n]||P.spark)+'</svg>';
+const only=(id,n,label)=>{const b=$(id);b.innerHTML=ico(n);b.title=label;b.setAttribute("aria-label",label)};
+const withText=(id,n)=>$(id).insertAdjacentHTML("afterbegin",ico(n));
+only("clip","clip","Adjuntar archivo");only("photo","photo","Adjuntar foto");only("mic","mic","Hablar");only("send","up","Enviar");only("menu","menu","Ver chats");
+
+withText("new","plus");withText("opts","gear");withText("theme","moon");
+withText("promptLibrary","book-open");withText("quickNotes","notebook-pen");
+withText("focusMode","focus");withText("shortcuts","keyboard");
+withText("systemInfo","info");withText("reconnectAI","refresh-cw");withText("providerCenter","plug-zap");withText("selfTest","flask-conical");withText("privacyCenter","shield-check");
+withText("exportAll","download");withText("manageUsers","users");withText("customize","palette");
+withText("wipe","trash");withText("out","out");withText("me","user");withText("admin","user");withText("better","spark");withText("undo","moon");
+const extra=document.head.appendChild(el("style"));
+
+/* Ajustes visuales: se aplican al instante y se guardan en este navegador */
+const APPEARANCE_DEFAULTS={accent:"#8054f6",motion:75,radius:16,transparency:12};
+let appearance={...APPEARANCE_DEFAULTS};
+try{
+ const stored=JSON.parse(localStorage.getItem("consejo-appearance-v1")||"null");
+ if(stored&&typeof stored==="object"){
+  if(/^#[0-9a-f]{6}$/i.test(stored.accent))appearance.accent=stored.accent;
+  for(const k of ["motion","radius","transparency"])if(Number.isFinite(stored[k]))appearance[k]=Math.max(k==="radius"?0:0,Math.min(k==="transparency"?65:100,stored[k]));
+ }
+}catch(e){}
+const hexToRgb=hex=>({r:parseInt(hex.slice(1,3),16),g:parseInt(hex.slice(3,5),16),b:parseInt(hex.slice(5,7),16)});
+function applyAppearance(){
+ const root=document.documentElement,ms=appearance.motion===0?0:Math.round(45+appearance.motion*3.1);
+ root.style.setProperty("--user-accent",appearance.accent);
+ root.style.setProperty("--user-motion",ms+"ms");
+ root.style.setProperty("--user-button-radius",appearance.radius+"px");
+ root.style.setProperty("--user-transparency",appearance.transparency+"%");
+ $("motionRange").value=appearance.motion;$("radiusRange").value=appearance.radius;$("transparencyRange").value=appearance.transparency;
+ $("customAccent").value=appearance.accent;
+ $("motionValue").textContent=appearance.motion+"%";
+ $("radiusValue").textContent=appearance.radius+" px";
+ $("transparencyValue").textContent=appearance.transparency+"%";
+ const known={"#8054f6":"Morado","#3478f6":"Azul","#0d9b83":"Verde","#e05291":"Rosa","#e27a35":"Naranja","#64748b":"Pizarra"};
+ $("colorValue").textContent=known[appearance.accent.toLowerCase()]||"Personalizado";
+ document.querySelectorAll(".appearance-swatch").forEach(b=>b.classList.toggle("active",b.dataset.color.toLowerCase()===appearance.accent.toLowerCase()));
+}
+let appearanceSaveTimer;
+function saveAppearance(){
+ try{
+  localStorage.setItem("consejo-appearance-v1",JSON.stringify(appearance));
+  $("appearanceSaved").textContent="✓ Preferencias guardadas en este navegador";
+ }catch(e){$("appearanceSaved").textContent="No se pudieron guardar las preferencias"}
+}
+function updateAppearance(){
+ applyAppearance();$("appearanceSaved").textContent="Aplicando cambios…";
+ clearTimeout(appearanceSaveTimer);
+ appearanceSaveTimer=setTimeout(saveAppearance,180);
+}
+$("customize").onclick=()=>{
+ $("nav").classList.remove("open");
+ applyAppearance();
+ const dlg=$("appearanceDlg");if(!dlg.open)dlg.showModal();
+};
+$("closeAppearance").onclick=()=>$("appearanceDlg").close();
+$("doneAppearance").onclick=()=>$("appearanceDlg").close();
+$("appearanceDlg").addEventListener("click",e=>{if(e.target===$("appearanceDlg"))$("appearanceDlg").close()});
+$("appearanceSwatches").addEventListener("click",e=>{
+ const b=e.target.closest("[data-color]");if(!b)return;
+ appearance.accent=b.dataset.color;updateAppearance();
+});
+$("customAccent").addEventListener("input",e=>{appearance.accent=e.target.value;updateAppearance()});
+$("motionRange").addEventListener("input",e=>{appearance.motion=Number(e.target.value);updateAppearance()});
+$("radiusRange").addEventListener("input",e=>{appearance.radius=Number(e.target.value);updateAppearance()});
+$("transparencyRange").addEventListener("input",e=>{appearance.transparency=Number(e.target.value);updateAppearance()});
+$("resetAppearance").onclick=()=>{
+ appearance={...APPEARANCE_DEFAULTS};updateAppearance();
+ $("appearanceSaved").textContent="Ajustes originales restaurados";
+};
+applyAppearance();
+
+const ASK="Mejora el diseño de esta app de chat. Devuelve SOLO un bloque ```css con reglas nuevas que se suman a las actuales. Elementos: body, nav, #new, #list .row, #chat, .hi h2, .cards button, .me, .ai, footer .box, .bar, #send, #status. Variables: --bg --side --card --line --ink --mut --acc. Debe verse bien en claro, oscuro y celular. No ocultes ningún elemento. Máximo 60 líneas.";
+const clean=t=>{const c=(t.match(/```(?:css)?\s*([\s\S]*?)```/)||[0,t])[1].replace(/@import[^;]*;|url\([^)]*\)/gi,"");if(!c.includes("{"))throw new Error("No llegó un diseño válido");return c.slice(0,6000)};
+function setCss(c){data.css=c;extra.textContent=c;save()}
+$("undo").onclick=()=>{setCss("");$("status").textContent="Diseño original"};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&data?.css)setCss("")});
+$("better").onclick=async()=>{
+  if(ctrl)return;ctrl=new AbortController();const{signal}=ctrl;only("send","stop","Detener");$("nav").classList.remove("open");
+  $("status").textContent="Mejorando el diseño…";
+  try{
+    const all=(await ready).filter(m=>!(m.until>Date.now())).slice(0,8),history=[{role:"user",content:ASK}];
+    const good=await gather(all,history,signal,8000,()=>{});
+    if(!good.length)throw new Error("ningún modelo respondió");
+    $("status").textContent=good.length+" modelos propusieron, eligiendo…";
+    let out=good[0].t;
+    try{out=await ask(good[0].m,[{role:"user",content:ASK+"\n\nCombina lo mejor de estas propuestas:\n\n"+good.map(g=>g.t.slice(0,2000)).join("\n\n")}],signal)}catch(e){if(signal.aborted)throw e}
+    let css;try{css=clean(out)}catch(e){css=clean(good[0].t)}
+    setCss(css);log("Diseño actualizado");$("status").textContent="Diseño nuevo aplicado. Si no te gusta, usa Deshacer diseño.";
+  }catch(e){$("status").textContent=signal.aborted?"Detenido":"No se pudo mejorar: "+e.message}
+  ctrl=null;only("send","up","Enviar");
+};
+function send(){
+  const text=$("q").value.trim();
+  if((!text&&!img&&!attached)||ctrl)return;
+  const content=text||(img?"Analiza la imagen adjunta.":"Revisa el archivo adjunto.");
+  const secretPattern=/\b(?:\d[ -]?){13,19}\b|sk-[\w-]{16,}|(contraseña|password)\s*[:=]/i;
+  if(secretPattern.test(content+attached)&&$("send").dataset.ok!==content){
+    $("send").dataset.ok=content;
+    $("status").textContent="Parece que el mensaje incluye un dato privado. Pulsa Enviar otra vez solo si confirmas que quieres compartirlo.";
+    return;
+  }
+  $("send").dataset.ok="";
+  if(!cur){cur={title:content.slice(0,40)||"Nuevo chat",msgs:[],t:Date.now()};data.chats.unshift(cur)}
+  const message={role:"user",img,content:content+attached,show:content+(attached?"\n📎 Archivo adjunto":""),delivery:"pending"};
+  cur.msgs.push(message);
+  const chat=cur;
+  $("q").value="";attached="";setImg("");
+  log("Pregunta enviada");save();reply(chat,message);
+}
+$("send").onclick=()=>ctrl?ctrl.abort():send();
+$("q").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(pointer:fine)").matches){e.preventDefault();send()}};
+$("new").onclick=()=>{cur=null;$("nav").classList.remove("open");render();$("q").focus()};
+$("menu").onclick=()=>{
+  if($("app").classList.contains("focus-mode")){
+    $("app").classList.remove("focus-mode");
+    $("focusMode").textContent="⛶ Modo concentración";
+    $("status").textContent="Modo concentración desactivado.";
+    $("nav").classList.remove("open");
+    return;
+  }
+  if(innerWidth>760)$("app").classList.toggle("mini");
+  else $("nav").classList.toggle("open");
+};
+$("search").oninput=render;
+$("clip").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+  const f=$("file").files?.[0];if(!f)return;
+  try{
+    if(f.size>5*1024*1024)throw new Error("El archivo supera el límite de 5 MB.");
+    const content=await f.text();
+    if(!content.trim())throw new Error("El archivo está vacío o no contiene texto legible.");
+    attached="\n\nArchivo "+f.name.replace(/[\r\n]/g," ")+":\n"+content.slice(0,8000);
+    $("status").textContent="Archivo adjunto: "+f.name.slice(0,30)+(content.length>8000?" (se usarán los primeros 8.000 caracteres)":"");
+  }catch(error){$("status").textContent=error?.message||"No se pudo leer el archivo."}
+  finally{$("file").value=""}
+};
+$("opts").onclick=()=>{$("custom").value=data.custom;$("dlg").showModal()};
+$("dlg").onclose=()=>{data.custom=$("custom").value;save()};
+$("export").onclick=()=>{if(!cur||!Array.isArray(cur.msgs))return;downloadText(cur.msgs.map(m=>(m?.role==="user"?"Tú: ":"IA: ")+(m?.content||"")).join("\n\n"),"consejo-ia-chat.txt","text/plain;charset=utf-8")};
+$("out").onclick=async()=>{ctrl?.abort();await chain;location.reload()};
+const theme=t=>{document.documentElement.dataset.t=t;try{localStorage.setItem("tema",t)}catch(e){}};
+let saved;try{saved=localStorage.getItem("tema")}catch(e){}
+theme(saved||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+
+/* Control deslizante de velocidad: 3 posiciones conectadas al motor de respuesta */
+const SPEED_STEPS=[
+ {value:"1",name:"Rápido",pill:"RÁPIDO",desc:"Una llamada principal para responder más directamente.",info:"Prioriza una respuesta rápida.",trigger:"Rápido"},
+ {value:"3",name:"Equilibrado",pill:"EQUILIBRADO",desc:"Consulta hasta dos motores para equilibrar rapidez y revisión.",info:"Equilibra velocidad y contraste de respuestas.",trigger:"Equilibrado"},
+ {value:"14",name:"Profundo",pill:"PROFUNDO",desc:"Usa más motores y una revisión adicional cuando están disponibles.",info:"Dedica más trabajo a analizar y revisar la respuesta.",trigger:"Profundo"}
+];
+function currentSpeedIndex(){
+ const v=$("mode").value;
+ return Math.max(0,SPEED_STEPS.findIndex(s=>s.value===v));
+}
+function paintSpeed(){
+ const i=currentSpeedIndex(),s=SPEED_STEPS[i];
+ $("speedRange").value=i;
+ $("speedTriggerName").textContent=s.trigger;
+ $("speedPanelTitle").textContent=s.name;
+ $("speedPanelDescription").textContent=s.desc;
+ $("speedLevelPill").textContent=s.pill;
+ $("speedInfo").textContent=s.info;
+ $("speedRange").style.background=`linear-gradient(90deg,var(--user-accent) 0%,color-mix(in srgb,var(--user-accent),#c15dff 45%) ${i*50}%,color-mix(in srgb,var(--line),var(--card) 35%) ${i*50}%,color-mix(in srgb,var(--line),var(--card) 35%) 100%)`;
+ $("speedRange").setAttribute("aria-valuetext",s.name);
+}
+function closeSpeedPanel(){
+ $("speedPanel").hidden=true;$("speedPicker").classList.remove("open");
+ $("speedTrigger").setAttribute("aria-expanded","false");
+}
+$("speedTrigger").onclick=()=>{
+ const open=$("speedPanel").hidden;
+ $("speedPanel").hidden=!open;
+ $("speedPicker").classList.toggle("open",open);
+ $("speedTrigger").setAttribute("aria-expanded",String(open));
+ if(open)paintSpeed();
+};
+$("speedRange").addEventListener("input",()=>{
+ let i=Number($("speedRange").value);
+ if(guest&&i===2){
+  $("speedRange").value=1;
+  $("status").textContent="El modo Profundo requiere iniciar sesión.";
+  i=1;
+ }
+ $("mode").value=SPEED_STEPS[i].value;
+ try{localStorage.setItem("consejo-speed-mode",SPEED_STEPS[i].value)}catch(e){}
+ paintSpeed();
+});
+$("speedReset").onclick=()=>{
+ $("mode").value="1";
+ try{localStorage.setItem("consejo-speed-mode","1")}catch(e){}
+ paintSpeed();
+};
+document.addEventListener("pointerdown",e=>{
+ if(!$("speedPicker").contains(e.target))closeSpeedPanel();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!$("speedPanel").hidden){closeSpeedPanel();$("speedTrigger").focus()}
+});
+try{
+ const savedSpeed=localStorage.getItem("consejo-speed-mode");
+ if(savedSpeed&&SPEED_STEPS.some(s=>s.value===savedSpeed))$("mode").value=savedSpeed;
+}catch(e){}
+paintSpeed();
+
+const WORK_MODE_META=[
+ ["auto","✦","Modo adaptable","Elige automáticamente el enfoque más útil."],
+ ["research","🔎","Investigador","Ordena evidencias, hechos y preguntas."],
+ ["tutor","🎓","Tutor paso a paso","Enseña con ejemplos y práctica."],
+ ["creator","🎬","Creador de contenido","Guiones, ideas y piezas listas para producir."],
+ ["developer","💻","Arquitecto de código","Programa, depura y diseña sistemas."],
+ ["analyst","📊","Analista crítico","Compara opciones y detecta patrones."],
+ ["planner","🧭","Director de proyectos","Convierte metas en fases y tareas."],
+ ["writer","✍️","Escritor profesional","Redacta con claridad y personalidad."],
+ ["translator","🌍","Traductor natural","Traduce intención, tono y contexto."],
+ ["debate","⚖️","Debate y contrapunto","Contrasta argumentos y perspectivas."],
+ ["auditor","🛡️","Auditor de precisión","Busca fallos, riesgos y contradicciones."],
+ ["ideas","🧪","Laboratorio de ideas","Propone conceptos originales y viables."],
+ ["simplify","🧩","Explícalo fácil","Aclara temas complejos sin tecnicismos."],
+ ["brujula","🧠","BRÚJULA","Transforma una idea en el siguiente paso."]
+];
+const workSelect=$("workMode"),workPicker=$("workPicker"),workMenu=$("workMenu");
+function paintWorkMode(){
+ const item=WORK_MODE_META.find(x=>x[0]===workSelect.value)||WORK_MODE_META[0];
+ $("workTriggerIcon").textContent=item[1];$("workTriggerName").textContent=item[2];
+ $("workOptions").querySelectorAll(".work-option").forEach(b=>{
+  const active=b.dataset.mode===item[0];b.classList.toggle("active",active);
+  b.setAttribute("aria-pressed",String(active));
+  b.querySelector(".wo-check").textContent=active?"✓":"";
+ });
+}
+$("workOptions").innerHTML=WORK_MODE_META.map(x=>`<button type="button" class="work-option" data-mode="${x[0]}" aria-pressed="false"><span class="wo-icon">${x[1]}</span><span class="wo-copy"><b>${x[2]}</b><small>${x[3]}</small></span><span class="wo-check"></span></button>`).join("");
+try{workSelect.value=localStorage.getItem("consejo-work-mode")||"auto"}catch(e){workSelect.value="auto"}
+paintWorkMode();
+$("workTrigger").onclick=()=>{
+ const opening=workMenu.hidden;workMenu.hidden=!opening;workPicker.classList.toggle("open",opening);
+ $("workTrigger").setAttribute("aria-expanded",String(opening));
+};
+$("workOptions").onclick=e=>{
+ const b=e.target.closest(".work-option");if(!b)return;
+ workSelect.value=b.dataset.mode;try{localStorage.setItem("consejo-work-mode",workSelect.value)}catch(err){}
+ paintWorkMode();workMenu.hidden=true;workPicker.classList.remove("open");$("workTrigger").setAttribute("aria-expanded","false");
+};
+document.addEventListener("pointerdown",e=>{if(!workPicker.contains(e.target)){workMenu.hidden=true;workPicker.classList.remove("open");$("workTrigger").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!workMenu.hidden){workMenu.hidden=true;workPicker.classList.remove("open");$("workTrigger").setAttribute("aria-expanded","false");$("workTrigger").focus()}});
+
+$("theme").onclick=()=>theme(document.documentElement.dataset.t==="dark"?"light":"dark");
+function setImg(v){img=v;$("prev").hidden=!v;if(v)$("prev").src=v}
+$("photo").onclick=()=>$("pic").click();
+$("prev").onclick=()=>setImg("");
+$("pic").onchange=async()=>{
+  const f=$("pic").files[0];$("pic").value="";if(!f)return;
+  try{const b=await createImageBitmap(f),k=Math.min(1,900/Math.max(b.width,b.height)),c=el("canvas");
+    c.width=b.width*k;c.height=b.height*k;c.getContext("2d").drawImage(b,0,0,c.width,c.height);
+    setImg(c.toDataURL("image/jpeg",.7));$("status").textContent="Foto lista. Tócala para quitarla."}
+  catch(e){$("status").textContent="No pude abrir esa foto."}
+};
+$("wipe").onclick=e=>{if(e.target.textContent!=="¿Borrar todo?"){e.target.textContent="¿Borrar todo?";return}ctrl?.abort();chain.then(()=>{localStorage.removeItem(name);localStorage.removeItem(name+":gsecret");localStorage.removeItem("consejoPK:"+name);if(localStorage.getItem("consejoAdmin")===name)localStorage.removeItem("consejoAdmin");location.reload()})};
+let idle=Date.now();
+for(const ev of ["pointerdown","keydown"])addEventListener(ev,()=>idle=Date.now());
+setInterval(()=>{if(key&&!ctrl&&Date.now()-idle>3e5)chain.then(()=>location.reload())},30000);
+
+/* Niveles de acceso, perfil, administración y llaves de acceso */
+const role=()=>guest?"Invitado":localStorage.getItem("consejoAdmin")===name?"Administrador":"Usuario";
+
+function normalizeAppData(raw){
+ const src=raw&&typeof raw==="object"?raw:{};
+ const chats=Array.isArray(src.chats)?src.chats.slice(0,1000):[];
+ const safeChats=chats.map((c,i)=>{
+  const chat=c&&typeof c==="object"?c:{};
+  const msgs=(Array.isArray(chat.msgs)?chat.msgs.slice(-2000):[])
+   .filter(m=>m&&typeof m==="object"&&(m.role==="user"||m.role==="assistant"))
+   .map(m=>({
+    role:m.role,
+    content:typeof m.content==="string"?m.content.slice(0,500000):"",
+    ...(typeof m.show==="string"?{show:m.show.slice(0,500000)}:{}),
+    ...(typeof m.img==="string"&&m.img.startsWith("data:image/")&&m.img.length<8e6?{img:m.img}:{}),
+    ...(m.role==="user"&&["pending","failed","complete"].includes(m.delivery)?{delivery:m.delivery}:{}),
+    ...(m.role==="user"&&typeof m.error==="string"?{error:m.error.slice(0,500)}:{})
+   }));
+  // If the tab was closed while a request was running, preserve the question and offer a retry.
+  for(let j=0;j<msgs.length;j++){
+   if(msgs[j].role!=="user")continue;
+   if(msgs[j].delivery==="pending"){
+    msgs[j].delivery="failed";
+    msgs[j].error="La solicitud se interrumpió antes de terminar. Puedes reintentarla.";
+   }else if(!msgs[j].delivery){
+    const hasImmediateAnswer=msgs[j+1]?.role==="assistant";
+    msgs[j].delivery=hasImmediateAnswer?"complete":"failed";
+    if(!hasImmediateAnswer)msgs[j].error="Esta pregunta quedó sin respuesta en una versión anterior. Puedes reintentarla.";
+   }
+  }
+  return {
+   title:typeof chat.title==="string"?chat.title.slice(0,180):"Conversación "+(i+1),
+   t:Number.isFinite(chat.t)?chat.t:Date.now(),
+   msgs
+  };
+ });
+ return {
+  chats:safeChats,
+  custom:typeof src.custom==="string"?src.custom.slice(0,10000):"",
+  css:typeof src.css==="string"?src.css.slice(0,6000):"",
+  notes:typeof src.notes==="string"?src.notes.slice(0,20000):"",
+  log:Array.isArray(src.log)?src.log.slice(-1000):[],
+  uses:Array.isArray(src.uses)?src.uses.filter(Number.isFinite).slice(-5000):[],
+  imported:!!src.imported
+ };
+}
+
+function enter(){
+  data=normalizeAppData(data);
+  if(!guest&&!localStorage.getItem("consejoAdmin"))localStorage.setItem("consejoAdmin",name);
+  $("role").textContent=role();
+  const isAdmin=role()==="Administrador";
+  $("admin").hidden=!isAdmin;
+  $("manageUsers").hidden=!isAdmin;
+  for(const id of ["photo","clip","export","copyLast","better","undo","wipe","me","backup","importBackup","diagnostics","clearChat"])$(id).hidden=guest;
+  $("mode").options[2].disabled=guest;$("speedRange").max=guest?"1":"2";if(guest&&$("mode").value==="14")$("mode").value="3";paintSpeed();$("auth").hidden=true;$("app").hidden=false;render();
+}
+$("guest").onclick=()=>{guest=true;data={chats:[],custom:""};enter()};
+const tab=up=>{$("go").value=up?"up":"in";$("go").textContent=up?"Crear cuenta":"Iniciar sesión";$("pass2Wrap").hidden=!up;$("pass2").hidden=false;$("pass2").required=up;$("pass").autocomplete=up?"new-password":"current-password";$("tup").classList.toggle("on",up);$("tin").classList.toggle("on",!up);$("pkin").hidden=up;$("err").textContent=""};
+$("tin").onclick=()=>tab(false);$("tup").onclick=()=>tab(true);
+/* El control del menú se gestiona en un solo listener al final del arranque. */
+$("chat").addEventListener("click",()=>$("nav").classList.remove("open"));
+new MutationObserver(()=>{const t=$("status").textContent;$("status").classList.toggle("busy",t.endsWith("…"));$("status").classList.toggle("bad",/^(No |Ningún|Sin |Ese modelo|Error)/.test(t))}).observe($("status"),{childList:true});
+$("me").onclick=()=>{$("pname").textContent=accountLabel||name.slice(9);$("pinfo").textContent=role()+" · "+data.chats.length+" chats";$("pmsg").textContent=$("pkpass").value="";$("pdlg").showModal()};
+let studioBusy=false;
+function studioBubble(who,message){
+  const box=$("studioMessages");
+  if(box.querySelector(".studio-welcome"))box.textContent="";
+  const b=el("div","studio-msg "+who,message);
+  box.append(b);b.scrollIntoView({block:"end"});return b;
+}
+$("admin").addEventListener("click",()=>{
+  if(role()!=="Administrador")return;
+  $("adminStudioDlg").showModal();
+  $("studioInput").focus();
+});
+$("closeStudio").onclick=()=>$("adminStudioDlg").close();
+$("studioForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(studioBusy||role()!=="Administrador")return;
+  const prompt=$("studioInput").value.trim();if(!prompt)return;
+  studioBusy=true;$("studioSend").disabled=true;
+  studioBubble("user",prompt);$("studioInput").value="";
+  const pending=studioBubble("assistant","Pensando con la IA disponible…");
+  try{
+    const models=await ready;
+    const available=models.filter(m=>m.until<=Date.now());
+    if(!available.length)throw new Error("No hay modelos disponibles ahora.");
+    const sorted=[...available].sort((a,b)=>(speedStats.get(a.id)??1e9)-(speedStats.get(b.id)??1e9));
+    const model=sorted[0];
+    const answer=await ask(model,[
+      {role:"system",content:"Eres el asistente técnico del administrador de Consejo IA. Responde en español. Ayuda a diagnosticar, planificar y escribir cambios para esta aplicación web. Sé concreto. Si te piden código, entrega código completo y explica dónde integrarlo. No afirmes que puedes editar el archivo o desplegar cambios directamente. No inventes APIs, claves ni capacidades. Prioriza soluciones gratuitas y seguras."},
+      ...studioHistory.slice(-10),
+      {role:"user",content:prompt}
+    ],new AbortController().signal);
+    pending.textContent=answer;
+    studioHistory.push({role:"user",content:prompt},{role:"assistant",content:answer});
+    $("status").textContent="Centro de actualizaciones · Listo";
+  }catch(err){
+    pending.textContent="No pude obtener respuesta: "+(err.message||"error de conexión")+". Prueba otra vez cuando haya un modelo disponible.";
+  }finally{
+    studioBusy=false;$("studioSend").disabled=false;$("studioInput").focus();
+  }
+};
+const studioHistory=[];
+function showLocalUsers(){
+  if(role()!=="Administrador")return;
+  const box=$("users");box.textContent="";
+  for(const k of Object.keys(localStorage).filter(k=>k.startsWith("consejo4:")&&!k.endsWith(":lock")&&!k.endsWith(":gsecret"))){
+    const r=el("div","urow");r.append(el("span","",k.slice(9)+(k===name?" (tú, administrador)":"")));
+    if(k!==name){
+      const u=btn("Desbloquear",()=>{localStorage.removeItem(k+":lock");u.textContent="Desbloqueado"});
+      const d=btn("Eliminar",()=>{if(d.textContent==="Eliminar"){d.textContent="¿Seguro?";return}for(const x of [k,k+":lock",k+":gsecret","consejoPK:"+k])localStorage.removeItem(x);showLocalUsers()});
+      u.type=d.type="button";r.append(u,d);
+    }
+    box.append(r);
+  }
+  if(!$("adlg").open)$("adlg").showModal();
+}
+$("manageUsers").onclick=showLocalUsers;
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function prfKey(id,ps){
+  const c=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id}],userVerification:"required",extensions:{prf:{eval:{first:ps}}}}});
+  const out=c.getClientExtensionResults().prf?.results?.first;if(!out)throw"Este dispositivo no permite usar la llave para descifrar. Usa tu contraseña.";
+  return crypto.subtle.importKey("raw",out,"AES-GCM",false,["encrypt","decrypt"]);
+}
+const pkErr=e=>typeof e==="string"?e:"No se pudo usar la llave. Necesitas abrir la app por https y un dispositivo compatible.";
+$("pkon").onclick=async()=>{
+  const m=$("pmsg");try{
+    const p=$("pkpass").value,old=JSON.parse(localStorage.getItem(name));
+    try{await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(old.i)},await derive(p,unb(old.s),old.n),unb(old.d))}catch(e){throw"Contraseña incorrecta."}
+    const ps=rnd(32),c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"Consejo IA"},user:{id:rnd(16),name:name.slice(9),displayName:name.slice(9)},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{residentKey:"preferred",userVerification:"required"},extensions:{prf:{}}}});
+    const k=await prfKey(c.rawId,ps),iv=rnd(12),d=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,enc.encode(p));
+    localStorage.setItem("consejoPK:"+name,JSON.stringify({id:b64(c.rawId),ps:b64(ps),i:b64(iv),d:b64(d)}));
+    $("pkpass").value="";m.textContent="Llave activada en este dispositivo.";
+  }catch(e){m.textContent=pkErr(e)}
+};
+$("pkin").onclick=async()=>{
+  try{
+    const v=JSON.parse(localStorage.getItem("consejoPK:consejo4:"+$("user").value.trim().toLowerCase()));
+    if(!v)throw"Escribe tu usuario. La llave se activa antes en Mi perfil.";
+    const k=await prfKey(unb(v.id),unb(v.ps));
+    $("pass").value=dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(v.i)},k,unb(v.d)));$("login").requestSubmit($("go"));
+  }catch(e){$("err").textContent=pkErr(e)}
+};
+
+
+/* Selector funcional de asistentes y motores */
+function syncAssistantButton(){
+  const names={bleck1:"⌘ BLECK 1",shot1:"✦ SHOT 1",pixel:"▧ PIXEL",orbit:"◉ ORBIT",brujula:"🧭 BRÚJULA"};
+  $("chooseModel").textContent=(names[$("model").value]||"✦ Asistente")+" ▾";
+  $("chooseModel").setAttribute("aria-label","Asistente seleccionado: "+($("model").selectedOptions[0]?.textContent||"SHOT 1")+". Abrir selector");
+}
+$("chooseModel").addEventListener("click",()=>{
+  drawModelCards();
+  const dlg=$("modelsDlg");
+  if(!dlg.open)dlg.showModal();
+  $("modelSearch").value="";
+  $("modelSearch").focus();
+});
+$("closeModels").addEventListener("click",()=>$("modelsDlg").close());
+$("modelsDlg").addEventListener("click",e=>{
+  if(e.target===$("modelsDlg"))$("modelsDlg").close();
+});
+$("modelSearch").addEventListener("input",drawModelCards);
+$("model").addEventListener("change",()=>{syncAssistantButton();drawModelCards()});
+syncAssistantButton();
+
+/* Login form helpers */
+function bindPasswordToggle(buttonId,inputId){
+  $(buttonId).addEventListener("click",()=>{
+    const field=$(inputId),show=field.type==="password";
+    field.type=show?"text":"password";
+    $(buttonId).textContent=show?"Ocultar":"Mostrar";
+    $(buttonId).setAttribute("aria-label",show?"Ocultar contraseña":"Mostrar contraseña");
+  });
+}
+bindPasswordToggle("togglePass","pass");
+bindPasswordToggle("togglePass2","pass2");
+
+/* Herramientas añadidas: respaldo, restauración, diagnóstico y controles de conversación */
+function downloadJSON(obj,filename){
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* Centro de herramientas del menú: plantillas, notas, sistema, privacidad y exportación */
+const PROMPT_TEMPLATES=[
+ ["✍️","Redacción","Escribe un texto sobre [tema] para [público]. Usa un tono [tono], una estructura clara y evita relleno."],
+ ["🧠","Explicar un tema","Explícame [tema] desde cero con palabras sencillas, un ejemplo cotidiano y tres preguntas para comprobar que lo entendí."],
+ ["📚","Resumen","Resume el siguiente contenido sin inventar datos. Separa ideas principales, detalles importantes y dudas: [pega aquí el contenido]."],
+ ["🗺️","Plan de proyecto","Ayúdame a convertir esta idea en un proyecto. Define objetivo, fases, tareas, riesgos y el primer paso que pueda completar hoy: [idea]."],
+ ["🎬","Guion para vídeo","Crea un guion de vídeo sobre [tema] con gancho inicial, escenas, narración natural, textos en pantalla y cierre."],
+ ["💻","Revisar código","Revisa este código. Busca errores, explica por qué ocurren, propone una corrección y añade pruebas. No inventes funciones ni APIs: [pega el código]."],
+ ["⚖️","Comparar opciones","Compara [opción A] y [opción B] con criterios claros, ventajas, límites, riesgos y una conclusión razonada."],
+ ["🌍","Traducir naturalmente","Traduce este texto a [idioma]. Conserva intención, tono y expresiones naturales, no solo las palabras: [texto]."],
+ ["🧪","Lluvia de ideas","Propón 12 ideas distintas para [objetivo]. Para cada una indica originalidad, dificultad y cómo probarla en pequeño."],
+ ["🛡️","Auditoría crítica","Audita este plan o texto. Detecta afirmaciones dudosas, contradicciones, omisiones y riesgos. Clasifica los hallazgos por importancia: [contenido]."]
+];
+function openUtility(id){
+ const d=$(id);if(d&&!d.open)d.showModal();
+ $("nav").classList.remove("open");
+}
+function closeUtility(id){const d=$(id);if(d?.open)d.close()}
+function paintPromptLibrary(){
+ const q=$("promptSearch").value.trim().toLowerCase(),box=$("promptCards");
+ box.textContent="";
+ const matches=PROMPT_TEMPLATES.filter(x=>(x[1]+" "+x[2]).toLowerCase().includes(q));
+ if(!matches.length){box.append(el("p","utility-empty","No encontré plantillas con ese nombre."));return}
+ for(const item of matches){
+  const b=btn("",()=>{
+   $("q").value=item[2];closeUtility("promptsDlg");$("q").focus();
+   $("status").textContent="Plantilla "+item[1]+" lista para editar.";
+  },"prompt-card");
+  b.append(el("span","prompt-icon",item[0]),el("span","prompt-title",item[1]),el("span","prompt-arrow","↗"));
+  box.append(b);
+ }
+}
+$("promptLibrary").onclick=()=>{ $("promptSearch").value="";paintPromptLibrary();openUtility("promptsDlg");$("promptSearch").focus() };
+$("promptSearch").addEventListener("input",paintPromptLibrary);
+$("quickNotes").onclick=()=>{
+ $("notesArea").value=typeof data?.notes==="string"?data.notes:"";
+ $("notesStatus").textContent=guest?"Las notas de invitado solo duran esta sesión.":"Las notas se guardan cifradas junto con tu perfil.";
+ openUtility("notesDlg");$("notesArea").focus();
+};
+let noteSaveTimer;
+$("notesArea").addEventListener("input",()=>{
+ if(!data)return;
+ data.notes=$("notesArea").value.slice(0,20000);
+ $("notesStatus").textContent=guest?"Nota temporal actualizada.":"Guardando…";
+ clearTimeout(noteSaveTimer);
+ noteSaveTimer=setTimeout(async()=>{await save();$("notesStatus").textContent=guest?"Se conserva mientras esta sesión esté abierta.":"✓ Notas guardadas.";},250);
+});
+$("shortcuts").onclick=()=>openUtility("shortcutsDlg");
+$("systemInfo").onclick=()=>{$("selfTestReport").hidden=true;openUtility("systemDlg");refreshSystemReport()};
+$("selfTest").onclick=()=>{openUtility("systemDlg");refreshSystemReport();runSelfTest()};
+$("refreshSystem").onclick=refreshSystemReport;
+$("runSelfTest").onclick=runSelfTest;
+$("privacyCenter").onclick=()=>openUtility("privacyDlg");
+$("exportAll").onclick=()=>{
+ const chats=Array.isArray(data?.chats)?data.chats:[];
+ if(!chats.length){$("status").textContent="Todavía no hay conversaciones para exportar.";return}
+ const lines=["# Exportación de conversaciones — Consejo IA","",`Fecha: ${new Date().toLocaleString("es-MX")}`,`Conversaciones: ${chats.length}`,""];
+ chats.forEach((c,i)=>{
+  lines.push("## "+(c.title||"Conversación "+(i+1)),"");
+  for(const m of (Array.isArray(c.msgs)?c.msgs:[])){
+   lines.push((m.role==="assistant"?"**Consejo IA:** ":"**Tú:** ")+(m.content||""),"");
+  }
+  lines.push("---","");
+ });
+ downloadText(lines.join("\n"),"consejo-ia-conversaciones.md","text/markdown;charset=utf-8");
+ $("status").textContent="Exportación de conversaciones preparada.";
+};
+function downloadText(content,filename,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+$("focusMode").onclick=()=>{
+ const on=$("app").classList.toggle("focus-mode");
+ $("focusMode").textContent=on?"⛶ Salir del modo concentración":"⛶ Modo concentración";
+ $("nav").classList.remove("open");
+ $("status").textContent=on?"Modo concentración activado. Pulsa el menú para salir.":"Modo concentración desactivado.";
+};
+document.querySelectorAll("[data-close-dialog]").forEach(b=>b.addEventListener("click",()=>closeUtility(b.dataset.closeDialog)));
+for(const id of ["promptsDlg","notesDlg","shortcutsDlg","systemDlg","privacyDlg"]){
+ $(id).addEventListener("click",e=>{if(e.target===$(id))$(id).close()});
+}
+
+async function runSelfTest(){
+ const box=$("selfTestReport");box.hidden=false;box.textContent="Ejecutando pruebas locales…";
+ const results=[];
+ const opaqueOrigin=location.origin==="null";
+ const check=(label,ok,detail="",warning=false)=>results.push({label,ok:!!ok,detail,warning});
+ const required=["app","nav","menu","new","opts","customize","promptLibrary","quickNotes","theme","focusMode","shortcuts","systemInfo","selfTest","privacyCenter","exportAll","manageUsers","providerCenter","providersDlg","appearanceDlg","promptsDlg","notesDlg","shortcutsDlg","systemDlg","privacyDlg","speedPicker","workPicker","modelsDlg","login","status"];
+ for(const id of required)check("Elemento "+id,!!$(id),$(id)?"Presente":"No encontrado");
+ const allIds=[...document.querySelectorAll("[id]")].map(n=>n.id);
+ check("Identificadores únicos",new Set(allIds).size===allIds.length,"Sin IDs duplicados");
+ const cryptoAvailable=!!window.crypto?.subtle;
+ check("Cifrado Web Crypto",cryptoAvailable||opaqueOrigin,cryptoAvailable?"AES-GCM / PBKDF2 disponible": "No verificable en este visor aislado.",opaqueOrigin&&!cryptoAvailable);
+ check("Controles de diálogo",typeof HTMLDialogElement!=="undefined"&&typeof HTMLDialogElement.prototype.showModal==="function","Ventanas modales");
+ check("AbortSignal con timeout",typeof AbortSignal.timeout==="function","Cancelación automática de solicitudes");
+ check("Normalizador de datos",typeof normalizeAppData==="function","Importaciones defensivas");
+ check("Guardado de perfil",typeof save==="function","Guardado local cifrado");
+ check("Selector de velocidad",typeof paintSpeed==="function"&&!!$("speedRange"),"Rápido / Equilibrado / Profundo");
+ check("Personalización",typeof applyAppearance==="function"&&!!$("customAccent"),"Color, fluidez, esquinas y transparencia");
+ check("Biblioteca de prompts",Array.isArray(PROMPT_TEMPLATES)&&PROMPT_TEMPLATES.length>=8,"Plantillas listas para insertar");
+ check("Exportación",typeof downloadText==="function"&&typeof downloadJSON==="function","Archivos de texto y copia de seguridad");
+ let storageOk=false,storageDetail="No disponible";
+ try{const k="consejo-selftest-"+Date.now();localStorage.setItem(k,"ok");storageOk=localStorage.getItem(k)==="ok";localStorage.removeItem(k);storageDetail="Lectura y escritura correctas"}catch(e){storageDetail=opaqueOrigin?"El visor aislado bloquea localStorage. Prueba en una pestaña normal.":e.message}
+ check("Almacenamiento local",storageOk||opaqueOrigin,storageDetail,opaqueOrigin&&!storageOk);
+ const normalized=normalizeAppData({chats:[null,{title:"Prueba",msgs:[{role:"user",content:"hola"},{role:"unknown",content:"x"}]}],css:"x".repeat(7000)});
+ check("Protección de importaciones",normalized.chats.length===2&&normalized.chats[1].msgs.length===1&&normalized.css.length===6000,"Filtra mensajes inválidos y limita el tamaño del CSS");
+ const legacy=normalizeAppData({chats:[{msgs:[{role:"user",content:"pregunta antigua"},{role:"assistant",content:"respuesta antigua"},{role:"user",content:"sin respuesta"}]}]});
+ check("Recuperación de chats antiguos",legacy.chats[0].msgs[0].delivery==="complete"&&legacy.chats[0].msgs[2].delivery==="failed","Detecta preguntas históricas sin respuesta y permite reintentarlas.");
+ check("Reintentos sin duplicar mensajes",typeof retryMessage==="function","Reutiliza el mensaje original.");
+ check("Diagnóstico por proveedor",providerHealth instanceof Map&&typeof renderProviderPanel==="function","Separa el estado del catálogo del estado del chat.");
+ check("Errores visibles en conversación",typeof render==="function"&&typeof reply==="function","Cada pregunta conserva su estado y su explicación.");
+ check("Reintento con revisión de motores",typeof reconnectAI==="function"&&typeof ask==="function","Permite reconsultar proveedores tras un fallo.");
+ const missing=results.filter(x=>!x.ok).length,warnings=results.filter(x=>x.warning).length;
+ box.textContent="";
+ const summary=el("div","selftest-summary",missing?"Se encontraron "+missing+" problemas.":warnings?"Pruebas completadas; "+warnings+" avisos dependen del entorno.":"Todas las pruebas locales pasaron.");
+ summary.classList.toggle("has-errors",missing>0);summary.classList.toggle("has-warnings",!missing&&warnings>0);box.append(summary);
+ for(const r of results){
+  const cls=r.warning?"test-warn":r.ok?"test-ok":"test-fail";
+  const mark=r.warning?"i":r.ok?"✓":"!";
+  const row=el("div","selftest-row");
+  row.append(el("span",cls,mark),el("b","",r.label),el("small","",r.detail));
+  box.append(row);
+ }
+ box.append(el("small","selftest-stamp","Prueba local completada · "+new Date().toLocaleTimeString("es-MX")+" · "+results.length+" comprobaciones"));
+ $("status").textContent=missing?"Autodiagnóstico: "+missing+" problemas":warnings?"Autodiagnóstico completado con "+warnings+" avisos":"Autodiagnóstico: todas las pruebas locales pasaron";
+}
+
+async function refreshSystemReport(){
+ const box=$("systemReport");box.textContent="Recopilando información…";
+ let storage="No disponible";
+ try{if(navigator.storage?.estimate){const x=await navigator.storage.estimate();storage=(x.usage!=null?(x.usage/1048576).toFixed(2)+" MB usados":"Uso desconocido")+(x.quota!=null?" · límite aproximado "+(x.quota/1048576).toFixed(0)+" MB":"")}}catch(e){}
+ let browser=navigator.userAgent;
+ if(browser.length>110)browser=browser.slice(0,107)+"…";
+ const rows=[
+  ["Aplicación","Consejo IA Premium Studio V10"],
+  ["Navegador",browser],
+  ["Pantalla",`${screen.width} × ${screen.height} · ventana ${innerWidth} × ${innerHeight}`],
+  ["Conexión",navigator.onLine?"Conectado":"Sin conexión"],
+  ["Cifrado del navegador",crypto?.subtle?"Disponible":"No disponible"],
+  ["Origen seguro",window.isSecureContext?"Sí":"No — algunas funciones de seguridad pueden estar bloqueadas"],
+  ["Almacenamiento",storage],
+  ["Motores detectados",String(availableModels.length)],
+  ["Asistente", $("model").selectedOptions[0]?.textContent||$("model").value],
+  ["Nivel de respuesta", $("speedTriggerName").textContent],
+  ["Modo de trabajo", $("workTriggerName").textContent],
+  ["Tema",document.documentElement.dataset.t||"automático"],
+  ["Sesión",role()]
+ ];
+ box.textContent="";
+ for(const [k,v] of rows){const r=el("div","system-row");r.append(el("span","",k),el("b","",v));box.append(r)}
+}
+$("deleteAllChats").onclick=async()=>{
+ if(!data||!Array.isArray(data.chats)||!data.chats.length){$("status").textContent="No hay chats que eliminar.";closeUtility("privacyDlg");return}
+ if(!confirm("¿Eliminar todas las conversaciones de este perfil? Esta acción no se puede deshacer."))return;
+ data.chats=[];cur=null;await save();render();closeUtility("privacyDlg");$("status").textContent="Se eliminaron todas las conversaciones.";
+};
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.metaKey&&e.key==="Escape")return;
+ const target=e.target,typing=target&&(target.matches("input,textarea,select")||target.isContentEditable);
+ if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="n"){
+  e.preventDefault();$("new").click();
+ }else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
+  e.preventDefault();$("nav").classList.add("open");$("search").focus();
+ }else if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="p"){
+  e.preventDefault();$("promptLibrary").click();
+ }else if((e.ctrlKey||e.metaKey)&&e.key==="Enter"&&target===$("q")){
+  e.preventDefault();send();
+ }else if(e.key==="Escape"){
+  for(const id of ["promptsDlg","notesDlg","shortcutsDlg","systemDlg","privacyDlg"]){if($(id).open)$(id).close()}
+  $("nav").classList.remove("open");
+ }
+});
+$("backup").onclick=()=>{
+  if(guest||!data)return;
+  downloadJSON({format:"consejo-ia-backup",version:1,createdAt:new Date().toISOString(),data},"consejo-ia-respaldo.json");
+  $("status").textContent="Copia de seguridad descargada";
+};
+$("importBackup").onclick=()=> $("backupFile").click();
+$("backupFile").onchange=async()=>{
+  const f=$("backupFile").files?.[0];$("backupFile").value="";if(!f)return;
+  try{
+    if(f.size>15*1024*1024)throw new Error("El archivo supera el límite de 15 MB.");
+    const raw=JSON.parse(await f.text()),incoming=raw?.data;
+    if(raw?.format!=="consejo-ia-backup"||!incoming||!Array.isArray(incoming.chats))throw new Error("El archivo no es una copia válida de Consejo IA.");
+    if(!confirm("¿Restaurar esta copia? Se reemplazarán los chats y preferencias actuales de esta cuenta."))return;
+    data=normalizeAppData(incoming);
+    cur=null;setCss(data.css||"");await save();render();$("status").textContent="Copia restaurada correctamente";
+  }catch(err){$("status").textContent="No se pudo restaurar: "+err.message}
+};
+$("diagnostics").onclick=async()=>{
+  $("status").textContent="Comprobando servicios de IA…";
+  const results=await Promise.all(SOURCES.map(async s=>{
+    const started=performance.now();
+    try{const r=await fetch(s.url+"/models",{cache:"no-store",signal:AbortSignal.timeout(6000)});return {provider:s.url.includes("kilo")?"Kilo":s.url.includes("llm7")?"LLM7":"Kepler",ok:r.ok,ms:Math.round(performance.now()-started),code:r.status}}
+    catch(e){return {provider:s.url.includes("kilo")?"Kilo":s.url.includes("llm7")?"LLM7":"Kepler",ok:false,ms:Math.round(performance.now()-started),code:"sin respuesta"}}
+  }));
+  const ok=results.filter(x=>x.ok).length;
+  alert("Estado de conexión\n\n"+results.map(x=>x.provider+": "+(x.ok?"Disponible":"No disponible")+" · "+x.ms+" ms"+(x.ok?"":" · "+x.code)).join("\n")+"\n\n"+ok+" de "+results.length+" servicios responden.\n\nEsto comprueba disponibilidad, no garantiza que cada modelo permita generar respuestas.");
+  $("status").textContent=ok?ok+" catálogos de servicio responden; el chat se comprueba al enviar":"No hay catálogos accesibles";
+  ready=discover();
+};
+$("clearChat").onclick=()=>{
+  if(!cur){$("status").textContent="No hay un chat abierto";return}
+  if(!confirm("¿Borrar todos los mensajes de este chat?"))return;
+  data.chats=data.chats.filter(c=>c!==cur);cur=null;save();render();$("status").textContent="Chat eliminado";
+};
+$("copyLast").onclick=async()=>{
+  const last=cur?.msgs?.slice().reverse().find(m=>m.role==="assistant");
+  if(!last){$("status").textContent="Todavía no hay una respuesta para copiar";return}
+  try{await navigator.clipboard.writeText(last.content);$("status").textContent="Respuesta copiada"}
+  catch(e){$("status").textContent="El navegador bloqueó el portapapeles"}
+};
+
+
+// Conexión y catálogo de motores: reconexión manual y recuperación al volver la red.
+
+function providerLabel(url){
+  try{
+    const host=new URL(url).hostname;
+    return host.replace(/^api\./,"").replace(/^oai\./,"");
+  }catch(e){return "Proveedor de IA"}
+}
+function renderProviderPanel(){
+  const list=$("providerList");if(!list)return;
+  list.textContent="";
+  let catalogOk=0,chatOk=0,chatAuth=0,issues=0;
+  for(const source of SOURCES){
+    const health=providerHealth.get(source.url)||{};
+    const count=availableModels.filter(m=>m.url===source.url).length;
+    const label=providerLabel(source.url);
+    if(health.catalogState==="ok")catalogOk++;
+    if(health.chatState==="ok")chatOk++;
+    if(health.chatState==="auth")chatAuth++;
+    if(health.catalogState==="error"||health.catalogState==="auth"||health.chatState==="network-error"||health.chatState==="server-error")issues++;
+    const catalogText=health.catalogState==="ok"?"Catálogo: accesible":health.catalogState==="auth"?"Catálogo: autorización rechazada":health.catalogState==="error"?"Catálogo: no disponible":"Catálogo: sin comprobar";
+    const chatText=health.chatState==="ok"?"Chat: respondió":health.chatState==="auth"?"Chat: autorización rechazada (HTTP "+(health.chatStatus||"401/403")+")":health.chatState==="limited"?"Chat: límite de uso (HTTP "+(health.chatStatus||"429")+")":health.chatState==="server-error"?"Chat: error temporal":health.chatState==="network-error"?"Chat: error de conexión":health.chatState==="request-error"?"Chat: solicitud rechazada":"Chat: todavía no probado";
+    const className=health.chatState==="ok"?"ok":health.chatState==="auth"||health.chatState==="limited"||health.catalogState==="auth"?"warn":health.catalogState==="error"||health.chatState==="network-error"||health.chatState==="server-error"?"bad":"unknown";
+    const card=el("div","provider-card "+className);
+    const top=el("div","provider-card-top");
+    top.append(el("b","",label),el("span","provider-state",health.chatState==="ok"?"CHAT VERIFICADO":health.chatState==="auth"?"REQUIERE ACCESO":"ESTADO"));
+    const catalog=el("p","provider-check-line",catalogText);
+    const chat=el("p","provider-check-line",chatText);
+    const details=el("small","",count+" modelos detectados"+(health.catalogCheckedAt?" · catálogo revisado "+new Date(health.catalogCheckedAt).toLocaleTimeString("es-MX"):""));
+    card.append(top,catalog,chat);
+    if(health.chatDetail)card.append(el("p","provider-detail",health.chatDetail));
+    if(health.catalogDetail&&health.catalogState!=="ok")card.append(el("p","provider-detail",health.catalogDetail));
+    card.append(details);list.append(card);
+  }
+  const summary=$("providerSummary");summary.textContent="";
+  summary.append(el("span","provider-dot"),el("b","",catalogOk+" catálogos accesibles · "+chatOk+" chats verificados · "+chatAuth+" rechazos de autorización · "+issues+" incidencias"));
+  $("providersUpdated").textContent="Última revisión: "+new Date().toLocaleTimeString("es-MX");
+}
+$("providerCenter").onclick=()=>{
+  renderProviderPanel();
+  const dlg=$("providersDlg");if(!dlg.open)dlg.showModal();
+  $("nav").classList.remove("open");
+};
+$("closeProviders").onclick=()=>$("providersDlg").close();
+$("providersDlg").addEventListener("click",e=>{if(e.target===$("providersDlg"))$("providersDlg").close()});
+$("refreshProviders").onclick=async()=>{
+  const b=$("refreshProviders");b.disabled=true;b.textContent="Comprobando…";
+  try{await reconnectAI()}finally{renderProviderPanel();b.disabled=false;b.textContent="Actualizar conexiones"}
+};
+
+$("reconnectAI").onclick=reconnectAI;
+window.addEventListener("online",()=>{ $("status").textContent="Conexión recuperada. Actualizando motores…";reconnectAI(); });
+window.addEventListener("offline",()=>{ $("status").textContent="Sin conexión a internet. Tus chats locales siguen disponibles."; });
+// Cargar el catálogo de motores al iniciar y conservar un estado recuperable si falla la red.
+ready=discover().catch(error=>{
+  $("status").textContent="No se pudo cargar el catálogo de IA: "+(error?.message||"error de conexión");
+  availableModels=[];paintDiscovered([]);
+  return [];
+});
+
+</script>
+</body>
+</html>
